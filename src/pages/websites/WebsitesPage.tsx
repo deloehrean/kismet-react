@@ -17,17 +17,23 @@ import {
   hrlPortalContent,
   intelContent,
   lakeAtitlanContent,
+  pantryLedgerContent,
   petersFruitContent,
   prosemiContent,
   psdContent,
+  rentAgainstContent,
   rocketChipsContent,
   sereneSpacesContent,
   solsticeContent,
+  villagedContent,
   wotcContent,
 } from 'src/components/WebsitesCard/WebsitesCardConstants';
 import { useIsMobile } from 'src/lib/useBreakpoint';
 
 const SITES: WebsiteContent[] = [
+  rentAgainstContent,
+  villagedContent,
+  pantryLedgerContent,
   hrlPortalContent,
   wotcContent,
   rocketChipsContent,
@@ -78,7 +84,9 @@ function WebsitesPage() {
     <Column gap={!mobile ? 6 : 3}>
       <PageHeading
         title={'Websites'}
-        subtitle={'Commerce, marketing, and compliance sites, from small business to enterprise'}
+        subtitle={
+          'Apps, stores, marketing sites, and compliance platforms, from small business to enterprise'
+        }
         divider
       />
       {cards.map(card => (

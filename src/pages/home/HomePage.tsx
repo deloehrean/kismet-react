@@ -35,7 +35,7 @@ const WORK = [
   {
     to: '/websites',
     title: 'Websites',
-    body: 'Commerce, marketing, and compliance sites I designed and built.',
+    body: 'Apps, stores, marketing sites, and compliance platforms I designed and built.',
   },
   {
     to: '/graphics',

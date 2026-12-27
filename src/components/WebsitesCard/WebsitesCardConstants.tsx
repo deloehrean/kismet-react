@@ -85,6 +85,18 @@ import LakeAtitlanHomepage from 'src/assets/images/websites/lake-atitlan/lake-at
 import LakeAtitlanLogoLight from 'src/assets/images/websites/lake-atitlan/lake-atitlan-logos-light.png';
 import LakeAtitlanLogo from 'src/assets/images/websites/lake-atitlan/lake-atitlan-logos.png';
 import LakeAtitlanMonitoring from 'src/assets/images/websites/lake-atitlan/lake-atitlan-monitoring.jpg';
+import PantryLedgerBarDark from 'src/assets/images/websites/pantry-ledger/pantry-ledger-bar-dark.jpg';
+import PantryLedgerBar from 'src/assets/images/websites/pantry-ledger/pantry-ledger-bar.jpg';
+import PantryLedgerCocktailsDark from 'src/assets/images/websites/pantry-ledger/pantry-ledger-cocktails-dark.jpg';
+import PantryLedgerCocktails from 'src/assets/images/websites/pantry-ledger/pantry-ledger-cocktails.jpg';
+import PantryLedgerGroceryDark from 'src/assets/images/websites/pantry-ledger/pantry-ledger-grocery-dark.jpg';
+import PantryLedgerGrocery from 'src/assets/images/websites/pantry-ledger/pantry-ledger-grocery.jpg';
+import PantryLedgerKitchenDark from 'src/assets/images/websites/pantry-ledger/pantry-ledger-kitchen-dark.jpg';
+import PantryLedgerKitchen from 'src/assets/images/websites/pantry-ledger/pantry-ledger-kitchen.jpg';
+import PantryLedgerLogoDark from 'src/assets/images/websites/pantry-ledger/pantry-ledger-logo-dark.png';
+import PantryLedgerLogoLight from 'src/assets/images/websites/pantry-ledger/pantry-ledger-logo-light.png';
+import PantryLedgerRecipesDark from 'src/assets/images/websites/pantry-ledger/pantry-ledger-recipes-dark.jpg';
+import PantryLedgerRecipes from 'src/assets/images/websites/pantry-ledger/pantry-ledger-recipes.jpg';
 import PetersFruitCategory from 'src/assets/images/websites/peters-fruit/peters-fruit-category.jpg';
 import PetersFruitHomepage from 'src/assets/images/websites/peters-fruit/peters-fruit-homepage.jpg';
 import PetersFruitLogoLight from 'src/assets/images/websites/peters-fruit/peters-fruit-logo-light.png';
@@ -102,6 +114,18 @@ import PsdLogoLight from 'src/assets/images/websites/psd/psd-logo-light.png';
 import PsdLogo from 'src/assets/images/websites/psd/psd-logo.png';
 import PsdPantSagCrew from 'src/assets/images/websites/psd/psd-pant-sag-crew.jpg';
 import PsdUndies from 'src/assets/images/websites/psd/psd-undies.jpg';
+import RentAgainstCommunityDark from 'src/assets/images/websites/rent-against/rent-against-community-dark.jpg';
+import RentAgainstCommunity from 'src/assets/images/websites/rent-against/rent-against-community.jpg';
+import RentAgainstHomeDark from 'src/assets/images/websites/rent-against/rent-against-home-dark.jpg';
+import RentAgainstHome from 'src/assets/images/websites/rent-against/rent-against-home.jpg';
+import RentAgainstLedgerDark from 'src/assets/images/websites/rent-against/rent-against-ledger-dark.jpg';
+import RentAgainstLedger from 'src/assets/images/websites/rent-against/rent-against-ledger.jpg';
+import RentAgainstLogoDark from 'src/assets/images/websites/rent-against/rent-against-logo-dark.svg';
+import RentAgainstLogoLight from 'src/assets/images/websites/rent-against/rent-against-logo-light.svg';
+import RentAgainstReadDark from 'src/assets/images/websites/rent-against/rent-against-read-dark.jpg';
+import RentAgainstRead from 'src/assets/images/websites/rent-against/rent-against-read.jpg';
+import RentAgainstWriteDark from 'src/assets/images/websites/rent-against/rent-against-write-dark.jpg';
+import RentAgainstWrite from 'src/assets/images/websites/rent-against/rent-against-write.jpg';
 import RocketChipsAccount from 'src/assets/images/websites/rocketchips/rocketchips-account.jpg';
 import RocketChipsCart from 'src/assets/images/websites/rocketchips/rocketchips-cart.jpg';
 import RocketChipsCategory from 'src/assets/images/websites/rocketchips/rocketchips-category.jpg';
@@ -120,6 +144,18 @@ import SolsticeAbout from 'src/assets/images/websites/solstice/solstice-about.jp
 import SolsticeHomepage from 'src/assets/images/websites/solstice/solstice-home.jpg';
 import SolsticeLogo from 'src/assets/images/websites/solstice/solstice-logo.png';
 import SolsticeServices from 'src/assets/images/websites/solstice/solstice-services.jpg';
+import VillagedFeedDark from 'src/assets/images/websites/villaged/villaged-feed-dark.jpg';
+import VillagedFeed from 'src/assets/images/websites/villaged/villaged-feed.jpg';
+import VillagedLandingDark from 'src/assets/images/websites/villaged/villaged-landing-dark.jpg';
+import VillagedLanding from 'src/assets/images/websites/villaged/villaged-landing.jpg';
+import VillagedLogoDark from 'src/assets/images/websites/villaged/villaged-logo-dark.png';
+import VillagedLogoLight from 'src/assets/images/websites/villaged/villaged-logo-light.png';
+import VillagedMemberDark from 'src/assets/images/websites/villaged/villaged-member-dark.jpg';
+import VillagedMember from 'src/assets/images/websites/villaged/villaged-member.jpg';
+import VillagedMessagesDark from 'src/assets/images/websites/villaged/villaged-messages-dark.jpg';
+import VillagedMessages from 'src/assets/images/websites/villaged/villaged-messages.jpg';
+import VillagedProfileDark from 'src/assets/images/websites/villaged/villaged-profile-dark.jpg';
+import VillagedProfile from 'src/assets/images/websites/villaged/villaged-profile.jpg';
 import WotcApplicantDark from 'src/assets/images/websites/wotc/wotc-applicant-dark.jpg';
 import WotcApplicant from 'src/assets/images/websites/wotc/wotc-applicant.jpg';
 import WotcApplicantsDark from 'src/assets/images/websites/wotc/wotc-applicants-dark.jpg';
@@ -295,6 +331,123 @@ export const extraImages = [
     ],
   },
 ];
+
+export const rentAgainstContent = {
+  title: 'Rent Against the Machine',
+  subtitle: 'Tenant Review & Organizing Platform',
+  year: '2026',
+  description:
+    'Landlords have always been able to check up on tenants. Rent Against the Machine lets tenants return the favor: rate a landlord, log what the rent was and what it became, and organize with other tenants in the community. I own the front end and the rebrand, working alongside a back-end developer and a QA lead. I replaced an off-the-shelf component framework with a look of its own, part picket sign and part receipt, because a rent history should read like something you were charged for. The redesign is live, and these screens show demo reviews.',
+  poweredBy: 'SvelteKit + GraphQL / Custom Component Library',
+  toolsUsed: 'Svelte, TypeScript, SCSS, PostgreSQL, Docker',
+  logo: RentAgainstLogoDark,
+  logoLight: RentAgainstLogoLight,
+  gallery: [
+    {
+      image: RentAgainstHome,
+      imageDark: RentAgainstHomeDark,
+      position: 'a',
+    },
+    {
+      image: RentAgainstCommunity,
+      imageDark: RentAgainstCommunityDark,
+      position: 'b',
+    },
+    {
+      image: RentAgainstRead,
+      imageDark: RentAgainstReadDark,
+      position: 'c',
+    },
+    {
+      image: RentAgainstLedger,
+      imageDark: RentAgainstLedgerDark,
+      position: 'd',
+    },
+    {
+      image: RentAgainstWrite,
+      imageDark: RentAgainstWriteDark,
+      position: 'e',
+    },
+  ],
+};
+
+export const villagedContent = {
+  title: 'Villaged',
+  subtitle: 'Mutual-Aid Network for Single Moms',
+  year: '2026',
+  description:
+    'Villaged matches single moms who can help each other out, whether that means covering a school pickup, trading off every week, or sharing a home. Matches are based on the help they need, how close they live, and how close in age their kids are, and nobody can send a message until both moms say yes. I am one of three partners. I designed the new brand and am rebuilding the app from its first screen to its last, with a new React front end on Constellation, my own component library, and a new API behind it. It is still in development, so the moms in these screens are made up.',
+  poweredBy: 'React + Laravel / Constellation Component Library',
+  toolsUsed: 'React, TypeScript, SCSS, PHP, MariaDB, Redis, Docker',
+  logo: VillagedLogoDark,
+  logoLight: VillagedLogoLight,
+  gallery: [
+    {
+      image: VillagedFeed,
+      imageDark: VillagedFeedDark,
+      position: 'a',
+    },
+    {
+      image: VillagedLanding,
+      imageDark: VillagedLandingDark,
+      position: 'b',
+    },
+    {
+      image: VillagedMember,
+      imageDark: VillagedMemberDark,
+      position: 'c',
+    },
+    {
+      image: VillagedMessages,
+      imageDark: VillagedMessagesDark,
+      position: 'd',
+    },
+    {
+      image: VillagedProfile,
+      imageDark: VillagedProfileDark,
+      position: 'e',
+    },
+  ],
+};
+
+export const pantryLedgerContent = {
+  title: 'Pantry Ledger',
+  subtitle: 'Kitchen & Bar App',
+  year: '2026',
+  description:
+    'Pantry Ledger started because my own notes about what was in the kitchen could not keep up with the kitchen. It knows what is on every shelf, what needs to be used soon, and which recipes and cocktails can be made right now, then puts whatever is missing on the grocery list. Every room has its own color, and every food does too, so a recipe shows what it is missing at a glance. I designed it, built it, and use it every day, and I am now working toward releasing it for everyone else. The kitchen in these screens is a demo.',
+  poweredBy: 'React + PostgreSQL / Constellation Component Library',
+  toolsUsed: 'React, JavaScript, SCSS, Node.js, Supabase, Netlify',
+  logo: PantryLedgerLogoDark,
+  logoLight: PantryLedgerLogoLight,
+  gallery: [
+    {
+      image: PantryLedgerKitchen,
+      imageDark: PantryLedgerKitchenDark,
+      position: 'a',
+    },
+    {
+      image: PantryLedgerBar,
+      imageDark: PantryLedgerBarDark,
+      position: 'b',
+    },
+    {
+      image: PantryLedgerRecipes,
+      imageDark: PantryLedgerRecipesDark,
+      position: 'c',
+    },
+    {
+      image: PantryLedgerCocktails,
+      imageDark: PantryLedgerCocktailsDark,
+      position: 'd',
+    },
+    {
+      image: PantryLedgerGrocery,
+      imageDark: PantryLedgerGroceryDark,
+      position: 'e',
+    },
+  ],
+};
 
 export const hrlPortalContent = {
   title: 'HRlogics Portal',
