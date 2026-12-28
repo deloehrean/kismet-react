@@ -1,28 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 
 import { Container, Row, ThemeToggleStyles as s } from 'src/components';
+import { useMediaQuery } from 'src/lib/useMediaQuery';
 
-const ThemeToggle: React.FC = () => {
+const ThemeToggle = () => {
   const [isDarkChecked, setIsDarkChecked] = useState(true);
   const [isUseSystem, setIsUseSystem] = useState(false);
-  const [isSystemDark, setIsSystemDark] = useState(false);
+  const isSystemDark = useMediaQuery('(prefers-color-scheme: dark)');
+  const isDark = isUseSystem ? isSystemDark : isDarkChecked;
 
   useEffect(() => {
-    const mq = window.matchMedia('(prefers-color-scheme: dark)');
-
-    if (mq.matches) {
-      setIsSystemDark(true);
-    }
-
-    if ((isUseSystem && isSystemDark) || (!isUseSystem && isDarkChecked)) {
-      document.documentElement.setAttribute('data-theme', 'dark-theme');
-    } else {
-      document.documentElement.setAttribute('data-theme', '');
-    }
-
-    // This callback will fire if the preferred color scheme changes without a reload
-    mq.addEventListener('change', evt => setIsSystemDark(evt.matches));
-  }, [isDarkChecked, isSystemDark, isUseSystem]);
+    document.documentElement.dataset.theme = isDark ? 'dark-theme' : '';
+  }, [isDark]);
 
   return (
     <Container className={s.root}>
@@ -37,7 +26,6 @@ const ThemeToggle: React.FC = () => {
             onChange={({ target }) => setIsDarkChecked(target.checked)}
           />
         </label>
-        {/* eslint-disable-next-line jsx-a11y/label-has-associated-control */}
         <label htmlFor="system-dark">
           Use System?
           <input

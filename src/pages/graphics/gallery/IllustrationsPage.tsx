@@ -40,51 +40,51 @@ import ZombiesInk from 'src/assets/images/graphics/illustrations/zombies-ink.jpg
 import GalleryPage, { GalleryItem } from 'src/pages/graphics/gallery/GalleryPage';
 
 const ITEMS: GalleryItem[] = [
-  { img: EarlV1Sketch, title: 'Earl, first sketch', meta: 'Zorn’s · fishbat, 2014' },
-  { img: EarlV1Color, title: 'Earl, first color pass', meta: 'Zorn’s · fishbat, 2014' },
-  { img: EarlV2Sketch, title: 'Earl, second sketch', meta: 'Zorn’s · fishbat, 2014' },
-  { img: EarlV2Color, title: 'Earl, second color pass', meta: 'Zorn’s · fishbat, 2014' },
-  { img: EarlPencil, title: 'Earl, pencil on paper', meta: 'Zorn’s · fishbat, 2014' },
-  { img: TrexSketch, title: 'T. rex, pencil sketch', meta: 'Stop the Revolution · 2005' },
-  { img: TrexInk, title: 'T. rex, final ink', meta: 'Stop the Revolution · 2005' },
-  { img: TvRobotSketch, title: 'TV robot, pencil sketch', meta: 'Skin & Thread · 2005' },
-  { img: TvRobotInk, title: 'TV robot, final ink', meta: 'Skin & Thread · 2005' },
-  { img: DevilAngel, title: 'Devil angel', meta: 'Skin & Thread · 2005' },
-  { img: FairyInk, title: 'Fairy, line art', meta: 'Hotness · 2005' },
-  { img: ZombiesInk, title: 'Zombie and reaper', meta: 'The Weakend · 2005' },
-  {
-    img: AstlSoldierSketch,
-    title: 'Soldier and tank, pencil sketch',
-    meta: 'A Second Too Late · 2005',
-  },
-  { img: AstlGeneralFinal, title: 'The general, final', meta: 'A Second Too Late · 2005' },
-  { img: AstlGunmanFinal, title: 'Point blank, final', meta: 'A Second Too Late · 2005' },
-  { img: AstlGirlFinal, title: 'Mourning girl, final ink', meta: 'A Second Too Late · 2005' },
-  { img: AstlLollipopGirl, title: 'Lollipop girl', meta: 'A Second Too Late · 2005' },
-  { img: GriffinInk, title: 'Griffin, line art', meta: 'Royden · 2006' },
-  { img: GriffinColor, title: 'Griffin, final color', meta: 'Royden · 2006' },
-  { img: ScreechingGriffinInk, title: 'Screeching griffin, line art', meta: 'Royden · 2006' },
+  { img: FlosMascot, title: 'Flo', meta: 'Flo’s · fishbat, 2018' },
   { img: ScreechingGriffinColor, title: 'Screeching griffin, final color', meta: 'Royden · 2006' },
-  { img: WrappedHand, title: 'Wrapped hand', meta: 'Alucard · 2006' },
-  { img: Sparrow, title: 'Sparrow', meta: 'The Weakend · 2003' },
-  { img: FlowerSketch, title: 'Flower, pencil sketch', meta: 'The Weakend · 2005' },
-  { img: FlowerInk, title: 'Flower, final ink', meta: 'The Weakend · 2005' },
-  { img: VampireKissInk, title: 'Vampire kiss, ink', meta: 'The Weakend · 2005' },
+  { img: GriffinColor, title: 'Griffin, final color', meta: 'Royden · 2006' },
+  { img: RandomBooks, title: 'Stack of books', meta: 'Personal · 2005' },
+  { img: ZombiesInk, title: 'Zombie and reaper', meta: 'The Weakend · 2005' },
+  { img: Tapebot, title: 'Tapebot', meta: 'Andrew Michael · 2005' },
+  { img: TapebotSketch, title: 'Tapebot, pencil sketch', meta: 'Andrew Michael · 2005' },
   {
     img: VampireKissColor,
     title: 'I’ve been walking with vampires, final color',
     meta: 'The Weakend · 2005',
   },
-  { img: ThumbprintSkull, title: 'Thumbprint skull', meta: 'The Weakend · 2005' },
-  { img: SkullGirl, title: 'Skull girl', meta: 'The Weakend · 2005' },
-  { img: LionInk, title: 'Lion, line art', meta: 'What Happened in Vegas · 2006' },
-  { img: RobotInk, title: 'Robot, line art', meta: 'What Happened in Vegas · 2006' },
+  { img: VampireKissInk, title: 'Vampire kiss, ink', meta: 'The Weakend · 2005' },
+  { img: Sparrow, title: 'Sparrow', meta: 'The Weakend · 2003' },
+  { img: EarlV1Color, title: 'Earl, first color pass', meta: 'Zorn’s · fishbat, 2014' },
+  { img: EarlV1Sketch, title: 'Earl, first sketch', meta: 'Zorn’s · fishbat, 2014' },
+  { img: EarlPencil, title: 'Earl, pencil on paper', meta: 'Zorn’s · fishbat, 2014' },
+  { img: TrexInk, title: 'T. rex, final ink', meta: 'Stop the Revolution · 2005' },
+  { img: TrexSketch, title: 'T. rex, pencil sketch', meta: 'Stop the Revolution · 2005' },
+  { img: ScreechingGriffinInk, title: 'Screeching griffin, line art', meta: 'Royden · 2006' },
+  { img: GriffinInk, title: 'Griffin, line art', meta: 'Royden · 2006' },
+  { img: EarlV2Color, title: 'Earl, second color pass', meta: 'Zorn’s · fishbat, 2014' },
+  { img: EarlV2Sketch, title: 'Earl, second sketch', meta: 'Zorn’s · fishbat, 2014' },
+  { img: WrappedHand, title: 'Wrapped hand', meta: 'Alucard · 2006' },
+  { img: TvRobotInk, title: 'TV robot, final ink', meta: 'Skin & Thread · 2005' },
+  { img: TvRobotSketch, title: 'TV robot, pencil sketch', meta: 'Skin & Thread · 2005' },
+  { img: DevilAngel, title: 'Devil angel', meta: 'Skin & Thread · 2005' },
   { img: BoomboxInk, title: 'Boombox, ink', meta: 'Team Goldie · 2006' },
+  { img: AstlLollipopGirl, title: 'Lollipop girl', meta: 'A Second Too Late · 2005' },
+  { img: AstlGunmanFinal, title: 'Point blank, final', meta: 'A Second Too Late · 2005' },
+  { img: ThumbprintSkull, title: 'Thumbprint skull', meta: 'The Weakend · 2005' },
+  { img: LionInk, title: 'Lion, line art', meta: 'What Happened in Vegas · 2006' },
+  { img: FairyInk, title: 'Fairy, line art', meta: 'Hotness · 2005' },
+  { img: SkullGirl, title: 'Skull girl', meta: 'The Weakend · 2005' },
+  { img: AstlGeneralFinal, title: 'The general, final', meta: 'A Second Too Late · 2005' },
+  { img: AstlGirlFinal, title: 'Mourning girl, final ink', meta: 'A Second Too Late · 2005' },
+  { img: RobotInk, title: 'Robot, line art', meta: 'What Happened in Vegas · 2006' },
+  { img: FlowerInk, title: 'Flower, final ink', meta: 'The Weakend · 2005' },
+  { img: FlowerSketch, title: 'Flower, pencil sketch', meta: 'The Weakend · 2005' },
   { img: BoxerSketch, title: 'Boxer, pencil sketch', meta: 'Personal · 2005' },
-  { img: FlosMascot, title: 'Flo', meta: 'Flo’s · fishbat, 2018' },
-  { img: TapebotSketch, title: 'Tapebot, pencil sketch', meta: 'Andrew Michael · 2005' },
-  { img: Tapebot, title: 'Tapebot', meta: 'Andrew Michael · 2005' },
-  { img: RandomBooks, title: 'Stack of books', meta: 'Personal · 2005' },
+  {
+    img: AstlSoldierSketch,
+    title: 'Soldier and tank, pencil sketch',
+    meta: 'A Second Too Late · 2005',
+  },
 ];
 
 function IllustrationsPage() {
@@ -92,10 +92,9 @@ function IllustrationsPage() {
     <GalleryPage
       title={'Illustrations'}
       intro={
-        'Mascots, characters, and drawings I made, many for the tees and albums elsewhere on this site. Where the original pencil sketch survived, it sits right next to the final ink, so you can see how each one came together.'
+        'Mascots, characters, and drawings I made, many for the tees and albums elsewhere on this site. Where the original pencil sketch survived, I put it in with the final ink, so you can see how each one came together.'
       }
       items={ITEMS}
-      mixed
     />
   );
 }

@@ -74,7 +74,7 @@ const ClearAcaBody = () => (
     >
       <ul className={s.audit}>
         {AUDIT.map(a => (
-          <li key={a.found}>
+          <li key={a.found} data-motion={'card'}>
             <blockquote>{a.found}</blockquote>
             <p>{a.fix}</p>
             <span>{a.when}</span>
@@ -137,7 +137,9 @@ const ClearAcaBody = () => (
         'I did both the design and the build, on a refactored front end, and its components became the first version of the library behind the whole HRlogics suite. The new experience improved every tracked metric, addressed multiple customer complaints, and its new look and feel was instrumental in an enterprise acquisition.'
       }
     >
-      <LinkStyled to={'/websites#site-clear-aca'}>See Clear ACA on Websites &rarr;</LinkStyled>
+      <LinkStyled to={'/websites#site-clear-aca'} data-motion={'text'}>
+        See Clear ACA on Websites &rarr;
+      </LinkStyled>
     </Section>
   </React.Fragment>
 );

@@ -337,7 +337,7 @@ export const rentAgainstContent = {
   subtitle: 'Tenant Review & Organizing Platform',
   year: '2026',
   description:
-    'Landlords have always been able to check up on tenants. Rent Against the Machine lets tenants return the favor: rate a landlord, log what the rent was and what it became, and organize with other tenants in the community. I own the front end and the rebrand, working alongside a back-end developer and a QA lead. I replaced an off-the-shelf component framework with a look of its own, part picket sign and part receipt, because a rent history should read like something you were charged for. The redesign is live, and these screens show demo reviews.',
+    'Landlords have always been able to check up on tenants. Rent Against the Machine lets tenants return the favor: rate a landlord, log what the rent was and what it became, and organize with other tenants in the community. I own the front end and the rebrand and do much of the product work, working alongside a back-end developer and a QA lead. I replaced an off-the-shelf component framework with a look of its own, part picket sign and part receipt, because a rent history should read like something you were charged for. The redesign is live, and these screens show demo reviews.',
   poweredBy: 'SvelteKit + GraphQL / Custom Component Library',
   toolsUsed: 'Svelte, TypeScript, SCSS, PostgreSQL, Docker',
   logo: RentAgainstLogoDark,
@@ -376,7 +376,7 @@ export const villagedContent = {
   subtitle: 'Mutual-Aid Network for Single Moms',
   year: '2026',
   description:
-    'Villaged matches single moms who can help each other out, whether that means covering a school pickup, trading off every week, or sharing a home. Matches are based on the help they need, how close they live, and how close in age their kids are, and nobody can send a message until both moms say yes. I am one of three partners. I designed the new brand and am rebuilding the app from its first screen to its last, with a new React front end on Constellation, my own component library, and a new API behind it. It is still in development, so the moms in these screens are made up.',
+    'Villaged matches single moms who can help each other out, whether that means covering a school pickup, trading off every week, or sharing a home. Matches are based on the help they need, how close they live, and how close in age their kids are, and nobody can send a message until both moms say yes. I designed the new brand and am rebuilding the app from its first screen to its last, with a new React front end on Constellation, my own component library, and a new API behind it. It is still in development, so the moms in these screens are made up.',
   poweredBy: 'React + Laravel / Constellation Component Library',
   toolsUsed: 'React, TypeScript, SCSS, PHP, MariaDB, Redis, Docker',
   logo: VillagedLogoDark,
@@ -531,7 +531,7 @@ export const fusionOnlineContent = {
   subtitle: 'B2B Ecommerce Platform Redesign',
   year: '2023',
   description:
-    'Fusion Online folded RocketChips into Fusion Worldwide’s marketing site, so customers found one search-first store and company site instead of two. It was rebranded in Fusion’s green and refactored onto a new component library, with type-ahead search and a reworked catalog, product page, cart, and account dashboard. I designed and led the build through 2023, and it launched in 2024 as the shop on fusionww.com. These screens come from my last merged change, run locally against Fusion’s public catalog with demo prices and a demo customer.',
+    'Fusion Online folded RocketChips into Fusion Worldwide’s marketing site, so customers found one search-first store and company site instead of two. It was rebranded in Fusion’s green and refactored onto a new component library, with type-ahead search and a reworked catalog, product page, cart, and account dashboard. I designed and led the build through 2023, and it launched in 2024 as the shop on fusionww.com. The store screens come from my last merged change, run locally against Fusion’s public catalog with demo prices and a demo customer. The home page is recreated with the glass tower hero and the copy from my 2023 Fusion rebrand.',
   poweredBy: 'Next.js + GraphQL / Custom Component Library',
   toolsUsed: 'React, TypeScript, Next.js, Tailwind CSS, SCSS, Figma, Playwright',
   logo: FusionOnlineLogo,
@@ -644,8 +644,8 @@ export const fountainOfLifeContent = {
     'Fountain of Life supports survivors of sexual violence in Malawi, most of them young girls, through counseling, One Stop Centers, and community education. I openly volunteered my services for this one, as its mission and heart share a place in my own, and set it up so the team in Malawi could publish their own reports, blog posts, and donation campaigns without the struggle of waiting for anyone. The whole point of building something special is to benefit those around you in a positive way and to help give a voice to the voiceless.',
   poweredBy: 'Concrete CMS',
   toolsUsed: 'LESS, PHP, jQuery, Gumby Framework',
-  logo: FountainOfLifeLogo,
-  logoDark: FountainOfLifeLogoDark,
+  logo: FountainOfLifeLogoDark,
+  logoLight: FountainOfLifeLogo,
   gallery: [
     {
       image: FountainOfLifeHomepage,
@@ -859,8 +859,8 @@ export const sereneSpacesContent = {
     'Serene Spaces Living sells handmade home goods, decorations, and luxury accessories, most of them made by street vendors around the world and imported to the US. They had a brick-and-mortar store in Manhattan and backstock with nowhere to go, so my team and I at fishbat put together their first online store on Magento, which continued to run and sell original and handmade goods for a full decade.',
   poweredBy: 'Magento',
   toolsUsed: 'PHP, LESS, jQuery, Composer',
-  logo: SereneSpacesLogo,
-  logoDark: SereneSpacesLogoDark,
+  logo: SereneSpacesLogoDark,
+  logoLight: SereneSpacesLogo,
   gallery: [
     {
       image: SereneSpacesHomepage,

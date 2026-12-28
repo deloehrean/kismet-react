@@ -1,38 +1,25 @@
-import { Suspense, useEffect, useState } from 'react';
+import React, { Suspense, useRef } from 'react';
+
+import { useLocation } from 'react-router-dom';
 
 import { Appbar, Footer, LayoutStyles as s } from 'src/components';
-import { routes } from 'src/lib/routes/routes';
-import { RoutesRenderer } from 'src/lib/routes/RoutesRenderer';
-import { useActiveRoutePaths } from 'src/lib/routes/useActiveRoutePaths';
+import { findSection } from 'src/lib/routes/routes';
+import { useSignatureMotion } from 'src/lib/useSignatureMotion';
 
-function Loader() {
-  return <div>Loading...</div>;
-}
+type LayoutProps = { leaving?: string; children: React.ReactNode };
 
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-const Layout = ({ children }) => {
-  const activeRoutePaths = useActiveRoutePaths(routes);
-  const activeRouterColors = activeRoutePaths.filter(route => route.definition.color);
-  const parentRouterColor = activeRouterColors[0]?.definition.color || 'rust';
-  const [currentColor, setCurrentColor] = useState('rust');
-
-  useEffect(() => {
-    if (parentRouterColor !== currentColor) {
-      setCurrentColor(parentRouterColor);
-    }
-  }, [parentRouterColor, currentColor]);
+const Layout = ({ leaving, children }: LayoutProps) => {
+  const rootRef = useRef<HTMLDivElement>(null);
+  const color = findSection(useLocation().pathname)?.color ?? 'rust';
+  useSignatureMotion(rootRef);
 
   return (
-    <div className={s.root}>
-      <div className={s.pageWrap}>
-        <Appbar color={currentColor} />
-        <main className={s[`${currentColor}`]}>
-          <Suspense fallback={<Loader />}>
-            <RoutesRenderer routes={routes} />
-          </Suspense>
-        </main>
-        <Footer color={currentColor} />
-      </div>
+    <div className={s.root} ref={rootRef}>
+      <Appbar color={color} />
+      <main className={s[color]} data-leaving={leaving}>
+        <Suspense fallback={<div>Loading...</div>}>{children}</Suspense>
+      </main>
+      <Footer />
     </div>
   );
 };

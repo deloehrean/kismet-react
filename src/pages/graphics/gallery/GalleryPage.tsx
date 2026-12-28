@@ -1,9 +1,10 @@
 import React, { useCallback, useMemo, useState } from 'react';
 
 import cn from 'clsx';
+import imageSizes from 'virtual:image-sizes';
 
 import { Container, ImageViewer, Typography } from 'src/components';
-import { useIsMobile } from 'src/lib/useBreakpoint';
+import { useMediaQuery } from 'src/lib/useMediaQuery';
 import s from 'src/pages/graphics/gallery/GalleryPage.module.scss';
 
 export interface GalleryItem {
@@ -17,40 +18,51 @@ interface GalleryPageProps {
   intro: string;
   items: GalleryItem[];
   framed?: boolean;
-  mixed?: boolean;
 }
 
-const brand = (item: GalleryItem) => item.meta.split(/ · |, /)[0] ?? item.meta;
+const CAPTION_SHARE = 0.2;
+const FRAME_SHARE = 0.15;
+const TALLEST_FRAMED = 0.67;
 
-const interleave = (items: GalleryItem[]) => {
-  const groups = new Map<string, GalleryItem[]>();
-  items.forEach(item => groups.set(brand(item), [...(groups.get(brand(item)) ?? []), item]));
-  const queues = [...groups.values()];
-  const out: GalleryItem[] = [];
-  while (out.length < items.length) {
-    queues.forEach(queue => {
-      const next = queue.shift();
-      if (next) {
-        out.push(next);
-      }
-    });
-  }
-  return out;
+const heightOf = ({ img }: GalleryItem, framed?: boolean) => {
+  const [width, height] = imageSizes[img] ?? [1, 1];
+  const share = height / width;
+  return framed
+    ? Math.min(share * (1 - FRAME_SHARE), TALLEST_FRAMED) + FRAME_SHARE + CAPTION_SHARE
+    : share + CAPTION_SHARE;
 };
 
-function GalleryPage({ title, intro, items, framed, mixed }: GalleryPageProps) {
-  const mobile = useIsMobile(600);
+const fillAcross = (items: GalleryItem[], count: number, framed?: boolean) => {
+  const columns = Array.from({ length: count }, () => ({ height: 0, items: [] as GalleryItem[] }));
+  items.forEach(item => {
+    const shortest = columns.reduce((a, b) => (b.height < a.height - 0.01 ? b : a));
+    shortest.items.push(item);
+    shortest.height += heightOf(item, framed);
+  });
+  return columns.map(column => column.items);
+};
 
-  const ordered = useMemo(
-    () => (mixed && mobile ? interleave(items) : items),
-    [items, mixed, mobile],
+const useColumnCount = () => {
+  const fitsFour = useMediaQuery('(min-width: 1080px)');
+  const fitsThree = useMediaQuery('(min-width: 816px)');
+  if (fitsFour) {
+    return 4;
+  }
+  return fitsThree ? 3 : 2;
+};
+
+function GalleryPage({ title, intro, items, framed }: GalleryPageProps) {
+  const columnCount = useColumnCount();
+  const columns = useMemo(
+    () => fillAcross(items, columnCount, framed),
+    [items, columnCount, framed],
   );
   const [open, setOpen] = useState<GalleryItem | null>(null);
   const close = useCallback(() => setOpen(null), []);
 
   return (
     <section className={s.root}>
-      <Container direction={'column'} gap={1}>
+      <Container gap={1}>
         <Typography variant={'h4'}>{title}</Typography>
         <Typography variant={'body2'} className={s.intro}>
           {intro}
@@ -58,16 +70,30 @@ function GalleryPage({ title, intro, items, framed, mixed }: GalleryPageProps) {
       </Container>
 
       <div className={cn(s.grid, framed && s.framed)}>
-        {ordered.map(item => (
-          <figure key={item.img} className={s.piece}>
-            <button type={'button'} onClick={() => setOpen(item)} aria-label={`Open ${item.title}`}>
-              <img src={item.img} alt={item.title} loading={'lazy'} />
-            </button>
-            <figcaption>
-              <strong>{item.title}</strong>
-              <span>{item.meta}</span>
-            </figcaption>
-          </figure>
+        {columns.map((column, index) => (
+          <div key={index} className={s.column}>
+            {column.map(item => (
+              <figure key={item.img} className={s.piece} data-motion={'photo'}>
+                <button
+                  type={'button'}
+                  onClick={() => setOpen(item)}
+                  aria-label={`Open ${item.title}`}
+                >
+                  <img
+                    src={item.img}
+                    alt={item.title}
+                    width={imageSizes[item.img]?.[0]}
+                    height={imageSizes[item.img]?.[1]}
+                    loading={'lazy'}
+                  />
+                </button>
+                <figcaption>
+                  <strong>{item.title}</strong>
+                  <span>{item.meta}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         ))}
       </div>
 

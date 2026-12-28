@@ -79,7 +79,7 @@ const PoppyParliamentBody = () => (
     >
       <div className={cn(s.row3, s.concepts)}>
         {[Concept1, Concept2, Concept3].map((c, i) => (
-          <figure key={i} className={s.tile}>
+          <figure key={i} className={s.tile} data-motion={'photo'}>
             <Zoomable img={c} title={`Logo concept ${i + 1}`}>
               <img src={c} alt={`Logo concept ${i + 1}`} loading={'lazy'} />
             </Zoomable>
@@ -88,12 +88,12 @@ const PoppyParliamentBody = () => (
         ))}
       </div>
       <div className={s.lockups}>
-        <div className={s['lockup-light']}>
+        <div className={s['lockup-light']} data-motion={'logo'}>
           <Zoomable img={LogoBlack} title={'Full lockup, dark on light'} background={'#ffffff'}>
             <img src={LogoBlack} alt={'Full lockup, dark on light'} />
           </Zoomable>
         </div>
-        <div className={s['lockup-dark']}>
+        <div className={s['lockup-dark']} data-motion={'logo'}>
           <Zoomable img={MarkRed} title={'Poppy mark'}>
             <img src={MarkRed} alt={'Poppy mark'} />
           </Zoomable>
@@ -104,7 +104,7 @@ const PoppyParliamentBody = () => (
     <Section eyebrow={'02 — Palette & type'} title={'Four colors, four faces'}>
       <div className={s.swatches}>
         {PALETTE.map(c => (
-          <div key={c.hex} className={s.swatch}>
+          <div key={c.hex} className={s.swatch} data-motion={'card'}>
             <span style={{ background: c.hex }} />
             <strong>{c.name}</strong>
             <code>{c.hex}</code>
@@ -113,7 +113,7 @@ const PoppyParliamentBody = () => (
       </div>
       <ul className={s.typelist}>
         {TYPE.map(t => (
-          <li key={t.face}>
+          <li key={t.face} data-motion={'card'}>
             <strong>{t.face}</strong>
             <span>{t.role}</span>
           </li>
@@ -143,7 +143,7 @@ const PoppyParliamentBody = () => (
         <Tile img={MenuBeer} label={'Beer list'} ratio={0.77} />
         <Tile img={MenuHutton} label={'Hutton & Smith takeover'} ratio={0.71} />
       </div>
-      <figure className={s.banner}>
+      <figure className={s.banner} data-motion={'photo'}>
         <Zoomable img={Banner} title={"St. Patrick's Day banner"} background={'#01a555'}>
           <img src={Banner} alt={"St Patrick's Day banner"} />
         </Zoomable>
@@ -174,11 +174,9 @@ const PoppyParliamentBody = () => (
         'Within three weeks the pub went from booking tap events to closing its doors. There was no time for a redesign, and there didn’t need to be. I reissued the existing artwork, and the identity held.'
       }
     >
-      <div className={s.pair}>
+      <div className={s.compare}>
         <Tile img={CovidFoundersBefore} label={'Founders tap event — announced'} ratio={1} />
         <Tile img={CovidFoundersAfter} label={'… and postponed'} ratio={1} />
-      </div>
-      <div className={s.pair}>
         <Tile img={CovidPythonBefore} label={'Monty Python night — announced'} ratio={1.9} />
         <Tile img={CovidPythonAfter} label={'… and postponed'} ratio={1.9} />
       </div>

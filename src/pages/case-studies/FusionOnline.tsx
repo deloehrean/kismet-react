@@ -100,9 +100,9 @@ const FusionOnlineBody = () => (
       }
     >
       <div className={s.row3}>
-        <Tile img={FoHome} label={'Home'} ratio={1.14} />
-        <Tile img={FoCategory} label={'Category'} ratio={0.8} />
-        <Tile img={FoProduct} label={'Product'} ratio={1.14} />
+        <Tile img={FoHome} label={'Home'} ratio={1.14} top />
+        <Tile img={FoCategory} label={'Category'} ratio={0.8} top />
+        <Tile img={FoProduct} label={'Product'} ratio={1.14} top />
       </div>
       <Stats
         items={FUSION_ONLINE}
@@ -141,7 +141,7 @@ const FusionOnlineBody = () => (
       }
     >
       <div className={s.pair}>
-        <Tile img={FoHome} label={'My last build, October 2023'} ratio={1.44} top />
+        <Tile img={FoHome} label={'My home page design, 2023 (recreated)'} ratio={1.44} top />
         <Tile img={FusionLive} label={'fusionww.com today'} ratio={1.44} top />
       </div>
       <Stats
@@ -161,7 +161,9 @@ const FusionOnlineBody = () => (
       <Typography variant={'body2'} className={s.lead}>
         The screenshots come from the real code, run against demo prices and a demo customer.
       </Typography>
-      <LinkStyled to={'/websites#site-rocketchips'}>See both stores on Websites &rarr;</LinkStyled>
+      <LinkStyled to={'/websites#site-rocketchips'} data-motion={'text'}>
+        See both stores on Websites &rarr;
+      </LinkStyled>
     </Section>
   </React.Fragment>
 );

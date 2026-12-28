@@ -25,11 +25,9 @@ import tee2 from 'src/assets/images/tees/weakend-bronto-tee.png';
 import tee5 from 'src/assets/images/tees/whiv-robot-tee.png';
 import { Column, Container, Divider, LinkStyled, Row, Typography } from 'src/components';
 import { GraphicsPageStyles as s } from 'src/pages';
+import AlbumPieces from 'src/pages/graphics/albums/AlbumPieces';
+import { alucard, aSecondTooLate, elephantom, royden } from 'src/pages/graphics/albums/albums';
 import albumStyles from 'src/pages/graphics/albums/AlbumsPage.module.scss';
-import AlucardAlbum from 'src/pages/graphics/albums/AlucardAlbum';
-import AsecondtoolateAlbum from 'src/pages/graphics/albums/AsecondtoolateAlbum';
-import ElephantomAlbum from 'src/pages/graphics/albums/ElephantomAlbum';
-import RoydenAlbum from 'src/pages/graphics/albums/RoydenAlbum';
 
 type Thumb = { img: string; alt: string; contain?: boolean };
 
@@ -44,8 +42,8 @@ type GalleryCardProps = {
 };
 
 const GalleryCard = ({ title, overline, body, to, thumbs, preview, framed }: GalleryCardProps) => (
-  <Container className={s.shell} styled variant={'darkish'} rounded={'extra'} full elevation={8}>
-    <Container className={s.card} direction={'column'} full gap={2}>
+  <Container className={s.shell} full motion={'card'}>
+    <Container className={s.card} full gap={2}>
       <Column>
         <Typography variant={'h6'}>{title}</Typography>
         <Typography variant={'overline'} color={'secondary'}>
@@ -77,12 +75,7 @@ const GalleryCard = ({ title, overline, body, to, thumbs, preview, framed }: Gal
   </Container>
 );
 
-const ALBUMS = [
-  { name: 'Alucard', Album: AlucardAlbum },
-  { name: 'Elephantom', Album: ElephantomAlbum },
-  { name: 'A Second Too Late', Album: AsecondtoolateAlbum },
-  { name: 'Royden', Album: RoydenAlbum },
-];
+const ALBUMS = [alucard, elephantom, aSecondTooLate, royden];
 
 const TEES: Thumb[] = [
   { img: tee1, alt: 'Royden spike tee' },
@@ -107,7 +100,7 @@ function GraphicsDashboard() {
           to={'/graphics/albums'}
           preview={
             <div className={cn(albumStyles['content-frame-container'], s.albums)}>
-              {ALBUMS.map(({ name, Album }) => (
+              {ALBUMS.map(({ name, pieces }) => (
                 <Link
                   key={name}
                   to={'/graphics/albums'}
@@ -115,7 +108,7 @@ function GraphicsDashboard() {
                   className={cn(albumStyles['album-group'], s['album-tile'])}
                 >
                   <div className={albumStyles['active-reset']}>
-                    <Album />
+                    <AlbumPieces pieces={pieces} />
                   </div>
                 </Link>
               ))}

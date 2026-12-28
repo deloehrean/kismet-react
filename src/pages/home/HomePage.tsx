@@ -46,7 +46,7 @@ const WORK = [
 
 function HomePage() {
   return (
-    <Column className={s.root} gap={5}>
+    <Column gap={5}>
       <PageHeading
         title="Andrew Loehr"
         subtitle="Product leader with 25+ years across design, engineering, and enterprise SaaS. Detroit-based, working remote."
@@ -61,7 +61,7 @@ function HomePage() {
 
       <ul className={s.proof}>
         {PROOF.map(p => (
-          <li key={p.label}>
+          <li key={p.label} data-motion={'stat'}>
             <strong>{p.figure}</strong>
             <span>{p.label}</span>
           </li>
@@ -77,11 +77,11 @@ function HomePage() {
         ))}
       </div>
 
-      <Container gap={2} direction={'column'}>
+      <Container gap={2}>
         <Typography variant="h4">Selected work</Typography>
         <div className={s.work}>
           {WORK.map(w => (
-            <LinkStyled key={w.to} to={w.to} className={s['work-card']}>
+            <LinkStyled key={w.to} to={w.to} className={s['work-card']} data-motion={'card'}>
               <Typography variant="h5">{w.title}</Typography>
               <Typography variant="body2">{w.body}</Typography>
               <span className={s.more}>View →</span>
@@ -91,7 +91,7 @@ function HomePage() {
       </Container>
 
       <div className={s.paths}>
-        <section>
+        <section data-motion={'card'}>
           <Typography variant="h5">Hiring for a product role?</Typography>
           <Typography variant="body2">
             I&rsquo;m looking for my next Director of Product role at a mid-size company, remote,
@@ -100,7 +100,7 @@ function HomePage() {
           </Typography>
           <LinkStyled to={'/case-studies'}>See a case study →</LinkStyled>
         </section>
-        <section>
+        <section data-motion={'card'}>
           <Typography variant="h5">Need something built?</Typography>
           <Typography variant="body2">
             Kismet is my studio, and for 10+ years it has taken on retail, finance, healthcare,
@@ -111,7 +111,7 @@ function HomePage() {
         </section>
       </div>
 
-      <Container gap={2} direction={'column'}>
+      <Container gap={2}>
         <Typography variant="h4">Resume</Typography>
         <Resume />
       </Container>

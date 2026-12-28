@@ -1,12 +1,3 @@
-.container {
-  &.extra-content {
-    @media (min-width: 768px) {
-      margin: 0 auto;
-      width: 60%;
-    }
-  }
-}
-
 @mixin reversed {
   flex-direction: row-reverse;
 
@@ -44,12 +35,17 @@
   }
 
   &-screenshots {
+    --window-move: 0.35s ease;
+
+    @media (prefers-reduced-motion: reduce) {
+      --window-move: 0s;
+    }
+
     flex: auto;
     height: 0;
     padding-bottom: 38%;
     perspective: 100vw;
     position: relative;
-    transform-style: flat;
 
     @media (max-width: 767px) {
       margin-bottom: var(--size-2);
@@ -58,33 +54,18 @@
       width: 100%;
     }
 
-    @media (min-width: 768px) {
-      &.half {
-        .website {
-          &-image {
-            height: 60%;
-
-            &.active {
-              &::before {
-                top: -3.5%;
-              }
-            }
-          }
-        }
-      }
-    }
-
     .website {
       &-logo {
+        --delay: 1.05s;
+
         align-items: center;
         bottom: -4%;
         display: flex;
-        //height: 160px;
         justify-content: center;
         position: absolute;
         right: 2.75%;
         width: 26%;
-        z-index: 11;
+        z-index: 103;
 
         img {
           max-height: 100%;
@@ -107,7 +88,14 @@
         max-height: 80%;
         position: absolute;
         right: 30%;
-        transition: all 0.35s ease;
+        transition:
+          bottom var(--window-move),
+          box-shadow var(--motion) var(--ease-out),
+          left var(--window-move),
+          max-height var(--window-move),
+          right var(--window-move),
+          transform var(--window-move),
+          z-index var(--window-move);
 
         &.bump-up {
           bottom: 30%;
@@ -120,69 +108,46 @@
           content: ' ';
           display: block;
           opacity: 0.3;
-          transition: opacity 0.5s ease-in-out;
           z-index: -1;
         }
 
         &-a {
-          transition-delay: 1s;
-          z-index: 10;
-
-          &::after {
-            transition-delay: 1s;
-          }
+          --delay: 600ms;
+          z-index: 100;
         }
 
         &-b,
         &-c {
-          //top:10%;
+          --delay: 450ms;
           bottom: 10%;
           left: 0%;
           right: 60%;
           transform: rotateY(30deg) translateX(3vw) translateY(-1vw) translateZ(-8vw);
-          transition-delay: 0.75s;
-          z-index: 9;
-
-          &::after {
-            transition-delay: 0.75s;
-          }
+          z-index: 90;
         }
 
         &-c {
+          --delay: 300ms;
           left: 60%;
           right: 0%;
           transform: rotateY(-30deg) translateX(-3vw) translateY(-1vw) translateZ(-8vw);
-          transition-delay: 0.5s;
-
-          &::after {
-            transition-delay: 0.5s;
-          }
         }
 
         &-d,
         &-e {
-          //top:0%;
+          --delay: 150ms;
           bottom: 20%;
           left: 16%;
           right: 44%;
           transform: rotateY(-40deg) translateX(-15vw) translateY(-2vw) translateZ(-15vw);
-          transition-delay: 0.25s;
-          z-index: 8;
-
-          &::after {
-            transition-delay: 0.25s;
-          }
+          z-index: 80;
         }
 
         &-e {
+          --delay: 0ms;
           left: 44%;
           right: 16%;
           transform: rotateY(40deg) translateX(15vw) translateY(-2vw) translateZ(-15vw);
-          transition-delay: 0s;
-
-          &::after {
-            transition-delay: 0s;
-          }
         }
 
         .expand-close {
@@ -199,7 +164,11 @@
           opacity: 0;
           position: absolute;
           top: calc(50% - 13px);
-          transition: all 0.2s ease-in-out;
+          transition:
+            left var(--window-move),
+            opacity var(--motion) var(--ease-out),
+            top var(--window-move),
+            transform var(--window-move);
           width: 26px;
           z-index: 20;
 
@@ -210,7 +179,6 @@
 
         &:hover {
           box-shadow: 0 0 20px 0 #ffffff;
-          //transition: all 0.25s ease-in-out;
 
           .expand-close {
             opacity: 1;
@@ -223,7 +191,7 @@
           max-height: calc(100% + 7rem) !important;
           right: 0;
           transform: none;
-          z-index: 12;
+          z-index: 106;
 
           .website-body {
             overflow: scroll;
@@ -234,8 +202,8 @@
           }
 
           .expand-close {
-            left: -12px;
-            top: -16px;
+            left: calc(100% - 13px);
+            top: -13px;
             transform: rotate(-135deg);
 
             &:hover {
@@ -243,24 +211,6 @@
             }
           }
         }
-      }
-    }
-
-    &.loading {
-      .website-image {
-        bottom: 10%;
-        max-height: 0% !important;
-        opacity: 0;
-
-        &::after {
-          opacity: 0;
-        }
-      }
-    }
-
-    &.prepared {
-      .website-image {
-        transition-delay: 0s !important;
       }
     }
   }
@@ -291,7 +241,7 @@
   pointer-events: none;
   position: absolute;
   top: 0;
-  transition: opacity 0.4s ease;
+  transition: opacity var(--motion-slow) var(--ease-out);
   width: 100%;
 }
 
@@ -326,7 +276,7 @@
   flex: none;
   height: 22px;
   padding: 3px;
-  transition: background 0.2s;
+  transition: background-color var(--motion) var(--ease-out);
   width: 40px;
 
   [aria-checked='true'] > & {
@@ -339,7 +289,7 @@
   border-radius: 50%;
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
   height: 16px;
-  transition: transform 0.2s;
+  transition: transform var(--motion) var(--ease-snap);
   width: 16px;
 
   [aria-checked='true'] & {
@@ -406,6 +356,12 @@
   height: 56px;
   justify-content: center;
   width: 56px;
+
+  svg {
+    color: var(--action-active);
+    height: 30px;
+    width: 30px;
+  }
 }
 
 .unlock-head {
@@ -435,8 +391,8 @@
   padding: var(--size-2);
   text-decoration: none;
   transition:
-    background 0.2s ease,
-    border-color 0.2s ease;
+    background-color var(--motion) var(--ease-out),
+    border-color var(--motion) var(--ease-out);
 
   &:hover,
   &:focus-visible {
@@ -465,7 +421,7 @@
 
 .unlock-arrow {
   margin-left: auto;
-  transition: transform 0.2s ease;
+  transition: transform var(--motion) var(--ease-snap);
 }
 
 .website-content .site-title {

@@ -1,110 +1,121 @@
-import React, { useState } from 'react';
+import { useRef, useState } from 'react';
 
 import cn from 'clsx';
+import { flushSync } from 'react-dom';
 
-import { Container, Row, Typography } from 'src/components';
-import s from 'src/pages/graphics/albums/AlbumsPage.module.scss';
-import AlucardAlbum from 'src/pages/graphics/albums/AlucardAlbum';
-import AndrewLoehrAlbum from 'src/pages/graphics/albums/AndrewLoehrAlbum';
-import AsecondtoolateAlbum from 'src/pages/graphics/albums/AsecondtoolateAlbum';
-import EightSecondsUpsideDownAlbum from 'src/pages/graphics/albums/EightSecondsUpsideDownAlbum';
-import ElephantomAlbum from 'src/pages/graphics/albums/ElephantomAlbum';
-import ElleAndTheFontsAlbum from 'src/pages/graphics/albums/ElleAndTheFontsAlbum';
-import RoydenAlbum from 'src/pages/graphics/albums/RoydenAlbum';
-import WeakendHEREAVVTape from 'src/pages/graphics/albums/WeakendHEREAVVTape';
-import WeakendTDTape from 'src/pages/graphics/albums/WeakendTDTape';
-import WoodwardAlbum from 'src/pages/graphics/albums/WoodwardAlbum';
+import { Row, Typography } from 'src/components';
+import { onEnterOrSpace } from 'src/lib/utils';
+
+import AlbumPieces from './AlbumPieces';
+import { albums } from './albums';
+import s from './AlbumsPage.module.scss';
+
+const PLUS_TO_CLOSE = { duration: 600, easing: 'cubic-bezier(0.3, 0.3, 0.2, 1.06)' };
+
+const centerOf = (element: Element) => {
+  const { x, y, width, height } = element.getBoundingClientRect();
+  return { x: x + width / 2, y: y + height / 2 };
+};
 
 function AlbumsPage() {
-  // const [active, setActive] = useState(false);
-  const [activeIndex, setActiveIndex] = useState<number | null>(null);
-  const [exit, setExit] = useState(false);
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const [shownIndex, setShownIndex] = useState(0);
+  const closeRef = useRef<HTMLButtonElement>(null);
+  const plusToClose = useRef<Animation>();
+  const isOpen = openIndex !== null;
 
-  const albums = [
-    { content: <AlucardAlbum />, year: '2006' },
-    {
-      content: <AndrewLoehrAlbum />,
-      extra: 'vinyl',
-      year: '2015',
-    },
-    { content: <RoydenAlbum />, year: '2006' },
-    { content: <ElephantomAlbum />, year: '2007' },
-    { content: <EightSecondsUpsideDownAlbum />, year: '2005' },
-    { content: <AsecondtoolateAlbum />, year: '2005' },
-    { content: <WoodwardAlbum />, year: '2006' },
-    { content: <ElleAndTheFontsAlbum />, year: '2005' },
-    {
-      content: <WeakendHEREAVVTape />,
-      extra: 'cassette',
-      year: '2017',
-    },
-    {
-      content: <WeakendTDTape />,
-      extra: 'cassette',
-      year: '2017',
-    },
-  ];
-
-  const activeAction = (index: number | null, activeIndex: number | null) => {
-    setExit(false);
-    if (activeIndex === index) {
-      setActiveIndex(null);
-      setExit(true);
-      setTimeout(() => {
-        setExit(false);
-      }, 1000);
-    } else {
-      setActiveIndex(index);
+  const openAlbum = (index: number, album: HTMLElement) => {
+    const plus = album.querySelector(`.${s['expand-close']}`);
+    const from = plus && centerOf(plus);
+    plusToClose.current?.cancel();
+    flushSync(() => {
+      setShownIndex(index);
+      setOpenIndex(index);
+    });
+    const close = closeRef.current;
+    if (!close || !from || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return;
     }
+    const to = centerOf(close);
+    plusToClose.current = close.animate(
+      [
+        { transform: `translate(${from.x - to.x}px, ${from.y - to.y}px) rotate(0deg)` },
+        { transform: 'rotate(-135deg)' },
+      ],
+      PLUS_TO_CLOSE,
+    );
   };
 
-  const renderedItems = albums.map((album, index) => {
-    const active = index === activeIndex ? 'active' : '';
+  const closeAlbum = () => {
+    setOpenIndex(null);
+    plusToClose.current?.reverse();
+  };
 
-    return (
-      <React.Fragment key={index}>
-        <Container
-          className={cn(
-            s['album-group'],
-            active && s.active,
-            exit && s.getouttahere,
-            album.extra && s[`${album.extra}`],
-          )}
-          onClick={() => activeAction(index, activeIndex)}
-        >
-          <span className={s.year}>{album.year}</span>
-          <div className={s['active-reset']}>
-            {album.content}
-            <span className={s['expand-close']} aria-hidden>
-              +
-            </span>
-          </div>
-        </Container>
-      </React.Fragment>
-    );
-  });
+  const toggleAlbum = (index: number, album: HTMLElement) =>
+    openIndex === index ? closeAlbum() : openAlbum(index, album);
 
   return (
-    <section id="albums-content" className={s['albums-content']}>
-      <Container>
-        <Typography variant={'h4'} gutter>
-          Album Artwork
-        </Typography>
-      </Container>
+    <section className={s['albums-content']}>
+      <Typography variant={'h4'} gutter>
+        Album Artwork
+      </Typography>
 
-      <Row className={s['content-frame-container']}>{renderedItems}</Row>
+      <Row className={s['content-frame-container']}>
+        {albums.map(({ name, year, format, pieces }, index) => (
+          <div
+            key={name}
+            className={cn(s['album-group'], index === openIndex && s.active, format && s[format])}
+            data-motion={'album'}
+            role={'button'}
+            tabIndex={0}
+            aria-label={name}
+            aria-expanded={index === openIndex}
+            onClick={event => toggleAlbum(index, event.currentTarget)}
+            onKeyDown={event => {
+              const album = event.currentTarget;
+              onEnterOrSpace(() => toggleAlbum(index, album))(event);
+            }}
+          >
+            <span className={s.year}>{year}</span>
+            <div className={s['active-reset']}>
+              <AlbumPieces pieces={pieces} />
+              <span className={s['expand-close']} aria-hidden>
+                +
+              </span>
+            </div>
+          </div>
+        ))}
+      </Row>
 
       <div
         className={cn(
-          s['album-hires-wrap'],
-          activeIndex !== null && s.active,
-          s[`modal-wrap-${activeIndex}`],
+          s['album-frame'],
+          s.backdrop,
+          isOpen && [s.active, s[`modal-wrap-${openIndex}`]],
         )}
         role={'presentation'}
-        onClick={() => {
-          activeAction(null, null);
-        }}
+        onClick={closeAlbum}
       />
+      <div
+        className={cn(
+          s['album-frame'],
+          s['close-frame'],
+          s.active,
+          s[`modal-wrap-${shownIndex}`],
+          isOpen && s.open,
+        )}
+      >
+        {isOpen && <span className={cn(s.year, s['open-year'])}>{albums[shownIndex]?.year}</span>}
+        <button
+          ref={closeRef}
+          type={'button'}
+          className={s.close}
+          aria-label={'Close album'}
+          onClick={closeAlbum}
+        >
+          +
+        </button>
+      </div>
     </section>
   );
 }

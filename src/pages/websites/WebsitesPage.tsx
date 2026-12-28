@@ -2,7 +2,7 @@ import React, { useEffect } from 'react';
 
 import { useLocation } from 'react-router-dom';
 
-import { Column, PageHeading, WebsitesCard } from 'src/components';
+import { Column, LockedProjects, PageHeading, WebsitesCard } from 'src/components';
 import type { WebsiteContent } from 'src/components/WebsitesCard/WebsitesCard';
 import {
   aeaContent,
@@ -28,7 +28,7 @@ import {
   villagedContent,
   wotcContent,
 } from 'src/components/WebsitesCard/WebsitesCardConstants';
-import { useIsMobile } from 'src/lib/useBreakpoint';
+import { useIsMobile } from 'src/lib/useMediaQuery';
 
 const SITES: WebsiteContent[] = [
   rentAgainstContent,
@@ -58,13 +58,10 @@ const SITES: WebsiteContent[] = [
 const firstGated = SITES.findIndex(site => site.gated);
 const lockedCount = SITES.filter(site => site.gated).length;
 
-const cards = SITES.reduce<
-  { content: WebsiteContent; reverse: boolean; reverseLocked: boolean; ghost: boolean }[]
->((list, content, i) => {
-  const ghost = !content.gated || i === firstGated;
-  const shownLocked = list.filter(card => card.ghost).length;
-  return [...list, { content, reverse: i % 2 === 1, reverseLocked: shownLocked % 2 === 1, ghost }];
-}, []);
+const isOdd = (count: number) => count % 2 === 1;
+
+const isReverseLocked = (index: number) =>
+  isOdd(SITES.slice(0, index).filter((site, i) => !site.gated || i === firstGated).length);
 
 function WebsitesPage() {
   const { hash } = useLocation();
@@ -75,8 +72,8 @@ function WebsitesPage() {
       return undefined;
     }
     const timer = window.setTimeout(() => {
-      document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth' });
-    }, 400);
+      document.getElementById(hash.slice(1))?.scrollIntoView();
+    }, 100);
     return () => window.clearTimeout(timer);
   }, [hash]);
 
@@ -89,15 +86,17 @@ function WebsitesPage() {
         }
         divider
       />
-      {cards.map(card => (
-        <WebsitesCard
-          key={card.content.title}
-          content={card.content}
-          reverse={card.reverse}
-          reverseLocked={card.reverseLocked}
-          ghost={card.ghost}
-          lockedCount={lockedCount}
-        />
+      {SITES.map((content, i) => (
+        <React.Fragment key={content.title}>
+          {i === firstGated && (
+            <LockedProjects
+              gallery={content.gallery}
+              lockedCount={lockedCount}
+              reverse={isReverseLocked(i)}
+            />
+          )}
+          <WebsitesCard content={content} reverse={isOdd(i)} reverseLocked={isReverseLocked(i)} />
+        </React.Fragment>
       ))}
     </Column>
   );

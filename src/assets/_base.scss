@@ -45,7 +45,6 @@ body.loading * {
 
 main {
   display: flex;
-  //max-height: var(--main-body-max-height);
   flex-direction: column;
 
   @media all and (max-height: 768px) {
@@ -132,22 +131,6 @@ img {
   max-width: 100%;
 }
 
-.animated {
-  -webkit-animation-duration: 1s;
-  animation-duration: 1s;
-  -webkit-animation-fill-mode: both;
-  animation-fill-mode: both;
-}
-
-.absolute {
-  position: absolute;
-}
-
-.fadeIn {
-  -webkit-animation-name: fadeIn;
-  animation-name: fadeIn;
-}
-
 .flex {
   display: flex;
 
@@ -169,25 +152,5 @@ img {
 
   &.bottom {
     align-items: end;
-  }
-}
-
-@-webkit-keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
   }
 }

@@ -145,7 +145,7 @@ const HRlogicsBody = () => (
       </div>
       <div className={s.swatches}>
         {PALETTE.map(c => (
-          <div key={c.hex} className={s.swatch}>
+          <div key={c.hex} className={s.swatch} data-motion={'card'}>
             <span style={{ background: c.hex }} />
             <strong>{c.name}</strong>
             <code>{c.hex}</code>
@@ -216,7 +216,7 @@ const HRlogicsBody = () => (
         <Tile img={PortalDashboard} label={'HRL Portal dashboard'} ratio={1.14} />
         <Tile img={WotcApplicants} label={'ryze WOTC applicants'} ratio={1.14} />
       </div>
-      <LinkStyled to={'/websites#site-hrlogics-portal'}>
+      <LinkStyled to={'/websites#site-hrlogics-portal'} data-motion={'text'}>
         See HRL Portal and WOTC on Websites &rarr;
       </LinkStyled>
     </Section>

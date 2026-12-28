@@ -40,7 +40,10 @@ const FreshWaterBody = () => (
         <Tile img={SiteForecasting} label={'Forecasting'} ratio={0.78} />
         <Tile img={SiteMonitoring} label={'Monitoring & data'} ratio={0.43} />
       </div>
-      <LinkStyled to={'/websites#site-university-of-alabama-huntsville-nasa-lake-atitlan-project'}>
+      <LinkStyled
+        to={'/websites#site-university-of-alabama-huntsville-nasa-lake-atitlan-project'}
+        data-motion={'text'}
+      >
         See the build on Websites &rarr;
       </LinkStyled>
     </Section>

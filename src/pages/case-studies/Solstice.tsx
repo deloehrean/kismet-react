@@ -58,7 +58,7 @@ const SolsticeBody = () => (
         <Tile img={OldTherapists} label={'Therapists, before'} ratio={0.97} />
         <Tile img={NewAbout} label={'About, after'} ratio={0.97} top />
       </div>
-      <LinkStyled to={'/websites#site-solstice-massage-therapy'}>
+      <LinkStyled to={'/websites#site-solstice-massage-therapy'} data-motion={'text'}>
         See the site on Websites &rarr;
       </LinkStyled>
     </Section>

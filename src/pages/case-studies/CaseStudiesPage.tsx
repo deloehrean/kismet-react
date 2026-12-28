@@ -3,8 +3,7 @@ import React, { useState } from 'react';
 import { flushSync } from 'react-dom';
 
 import { CaseStudy, Column, PageHeading } from 'src/components';
-import { useIsMobile } from 'src/lib/useBreakpoint';
-import { CaseStudiesStyles as s } from 'src/pages/case-studies';
+import { useIsMobile } from 'src/lib/useMediaQuery';
 import clearAca from 'src/pages/case-studies/ClearAca';
 import designSystem from 'src/pages/case-studies/DesignSystem';
 import freshWater from 'src/pages/case-studies/FreshWater';
@@ -30,41 +29,40 @@ const caseTop = (id: string) =>
 
 function CaseStudiesPage() {
   const [openId, setOpenId] = useState<string | null>(null);
-  const [switching, setSwitching] = useState(false);
+  const [instant, setInstant] = useState(false);
   const mobile = useIsMobile(767);
 
   const toggle = (id: string) => {
-    if (!openId || openId === id) {
-      setSwitching(false);
-      setOpenId(openId === id ? null : id);
-      return;
-    }
-
+    const isOpening = openId !== id;
     const before = caseTop(id);
+
     flushSync(() => {
-      setSwitching(true);
-      setOpenId(id);
+      setInstant(isOpening);
+      setOpenId(isOpening ? id : null);
     });
-    const top = window.scrollY + caseTop(id);
-    window.scrollTo({ top: top - before, behavior: 'instant' });
-    window.scrollTo({ top, behavior: 'smooth' });
+
+    if (isOpening) {
+      const top = window.scrollY + caseTop(id);
+      window.scrollTo({ top: top - before, behavior: 'instant' });
+      window.scrollTo({ top });
+    }
   };
 
   return (
-    <Column className={s.root} gap={!mobile ? 6 : 3}>
+    <Column gap={!mobile ? 6 : 3}>
       <PageHeading
         title={'Case Studies'}
         subtitle={'The problem, the work, and how it held up'}
         divider
       />
 
-      <Column gap={1}>
+      <Column gap={1} data-list>
         {CASES.map(({ Body, ...c }, i) => (
           <CaseStudy
             key={c.id}
             {...c}
             open={openId === c.id}
-            instant={switching}
+            instant={instant}
             last={i === CASES.length - 1}
             onToggle={toggle}
           >

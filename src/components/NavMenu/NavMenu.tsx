@@ -1,28 +1,18 @@
-import { Column } from 'src/components';
-import { RoutePathDefinition } from 'src/lib/routes/RoutePathDefinition';
+import { Column, NavMenuStyles as s } from 'src/components';
+import { routes } from 'src/lib/routes/routes';
 
-import { mapDefinitionToMenu } from './mapDefinitionToMenu';
-import { mapDefinitionToTabs } from './mapDefinitionToTabs';
+import NavTab from './NavTab';
 
-export interface NavMenuProps {
-  variant: 'sidebar-nav' | 'appbar-nav';
-  routes: RoutePathDefinition[];
-}
+const NavMenu = () => (
+  <Column el={'nav'}>
+    <ul className={s.root}>
+      {routes
+        .filter(route => route.nav)
+        .map(({ path, title, color }) => (
+          <NavTab key={path} to={path} title={title} color={color} />
+        ))}
+    </ul>
+  </Column>
+);
 
-const NavMenu = ({ routes, variant }: NavMenuProps) => {
-  const renderSidebarNav = mapDefinitionToMenu(routes);
-  const renderAppbarNav = mapDefinitionToTabs(routes);
-
-  const renderNav = variant === 'sidebar-nav' ? renderSidebarNav : renderAppbarNav;
-
-  // const renderTrackingLinks = mapDefinitionToMenu(
-  //   routes.filter(route => route.tree === 'graphics'),
-  // );
-
-  return (
-    <Column gap={2} el={'nav'}>
-      {renderNav}
-    </Column>
-  );
-};
 export default NavMenu;

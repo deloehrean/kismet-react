@@ -49,6 +49,16 @@ const variantsMapping: Record<NonNullable<TypographyProps['variant']>, React.Ele
   menuPrimaryDense: 'p',
 };
 
+const motionOf = (variant: string) => {
+  if (variant === 'h1') {
+    return 'title';
+  }
+  if (/^h\d$/.test(variant)) {
+    return 'heading';
+  }
+  return variant.startsWith('menu') ? undefined : 'text';
+};
+
 const Typography: React.FC<TypographyProps> = ({
   variant = 'body1',
   color = 'inherit',
@@ -72,6 +82,7 @@ const Typography: React.FC<TypographyProps> = ({
         s[transform],
         gutter && s.gutter,
       )}
+      data-motion={motionOf(variant)}
       {...props}
     >
       {children}

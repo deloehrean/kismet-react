@@ -1,5 +1,21 @@
 @use 'src/assets/mixins' as m;
 
+.content-frame-container,
+.album-frame {
+  --album-close: 0.4s;
+  --album-open: 0.8s;
+  --album-rock: 2.4s;
+  --album-settle: 1.6s;
+  --ease-weight: cubic-bezier(0.6, 0.25, 0.6, 1.2);
+
+  @media (prefers-reduced-motion: reduce) {
+    --album-close: 0s;
+    --album-open: 0s;
+    --album-rock: 0s;
+    --album-settle: 0s;
+  }
+}
+
 .albums-content {
   position: relative;
 }
@@ -20,7 +36,10 @@
   position: absolute;
   top: calc(50% - 20px);
   transform: translate3d(0, 0, 5vw);
-  transition: all 0.2s ease-in-out;
+  transition:
+    background-color var(--motion) var(--ease-out),
+    opacity var(--motion) var(--ease-out),
+    transform var(--motion-slow) var(--ease-snap);
   width: 40px;
   z-index: 20;
 
@@ -59,26 +78,17 @@
       perspective-origin: center;
       position: relative;
       transform-style: preserve-3d;
-      transition: all 1s ease-in-out;
+      transition: transform var(--album-close) ease-in-out;
       width: 100%;
-
-      &:after {
-        background: rgba(0, 0, 0, 0);
-        bottom: 0;
-        content: ' ';
-        height: 100%;
-        position: absolute;
-        top: 0;
-        transition: all 1s ease-in-out;
-        z-index: -1;
-      }
     }
 
     .graphic-item {
       filter: saturate(0.3) blur(2px) opacity(0.7);
       position: absolute;
       top: 0;
-      transition: all 0.2s ease-in-out;
+      transition:
+        filter var(--motion) var(--ease-out),
+        transform var(--album-close) ease-in-out;
 
       picture {
         box-shadow: 0 3px 3px 2px rgba(0, 0, 0, 0.35);
@@ -95,9 +105,6 @@
       &.album-cover {
         position: relative;
         transform: scale(0.75) translate3d(0, 0, 1vw) rotate3d(0, 0, 1, -6deg);
-      }
-
-      &.tape-face {
       }
 
       &.album-face {
@@ -130,19 +137,12 @@
         transform: translate3d(-3%, 102%, -21vw) rotate3d(0, 0, 1, 37deg);
 
         picture {
-          transition: transform linear;
-          transition-duration: 0.7s;
+          transition: transform var(--album-close) ease-in-out;
         }
-      }
-
-      &.longboi1 {
       }
 
       &.longboi2 {
         transform: translate3d(-3%, 90%, -11vw) rotate3d(0, 0, 1, 38deg);
-      }
-
-      &.medboi1 {
       }
 
       &.medboi2 {
@@ -187,7 +187,6 @@
 
       .album-face {
         transform: scale(0.72) translate3d(0%, -14%, 0vw);
-        transition: transform 0.45s ease;
       }
 
       .shortboi2 {
@@ -219,30 +218,23 @@
     &.active {
       z-index: 50; // Album Group Active Class
 
-      .expand-close {
-        box-shadow: var(--shadow-elevation-6);
-        opacity: 1;
-        perspective: 104vw;
-        perspective-origin: center;
-        transform: translate3d(-3.5vw, -36px, 66vw) scale(0.4) rotate(315deg);
-        transform-style: preserve-3d;
-        transition-duration: 1s !important;
-        z-index: 15;
+      .active-reset {
+        transition-duration: var(--album-open);
+      }
 
-        &:hover {
-          background-color: var(--slate-light);
-        }
+      .expand-close {
+        opacity: 0;
       }
 
       > .active-reset > * {
         filter: none !important;
-        transition: transform 2s ease-in-out;
+        transition: transform var(--album-settle) ease-in-out;
       }
 
       // ALBUM COVER ACTIVE ANIMATION - CD
       .album-cover {
         transform: translate3d(44%, 20%, 60vw) rotate3d(0, 0.3, 0, 20deg);
-        transition: transform 1s cubic-bezier(0.6, 0.25, 0.6, 1.2);
+        transition: transform var(--album-open) var(--ease-weight);
       }
 
       // ALBUM FACE ANIMATION
@@ -251,11 +243,11 @@
         perspective-origin: center;
         transform: translate3d(135%, 20%, 60vw);
         transform-style: preserve-3d;
-        transition: all 1s ease-in-out;
+        transition: transform var(--album-open) ease-in-out;
         z-index: 4;
 
         picture {
-          animation: cdRock forwards 3s ease-in-out;
+          animation: cdRock var(--album-rock) ease-in-out;
         }
       }
 
@@ -292,7 +284,7 @@
 
       .tray-in {
         transform: translate3d(163%, 165%, 42vw) rotate3d(1, 10, 0.3, -26deg);
-        transition-duration: 1.15s;
+        transition-duration: calc(var(--album-open) * 1.15);
 
         @include m.breakpoint(md, min) {
           transform: translate3d(269%, 15%, 42vw) rotate3d(1, 37, 0.7, -49deg);
@@ -301,7 +293,7 @@
 
       .tray-out {
         transform: translate3d(121%, 234%, 49vw) rotate3d(-3, 30, -1, -7deg);
-        transition-duration: 1.65s;
+        transition-duration: calc(var(--album-open) * 1.65);
 
         @include m.breakpoint(md, min) {
           transform: translate3d(231%, 99%, 51vw) rotate3d(-3, 30, -1, -47deg);
@@ -382,10 +374,6 @@
         @include m.breakpoint(md, min) {
           transform: scale(1.5) translate3d(160%, 180%, 25vw) rotate3d(8.1, 2.3, -3.4, 60deg);
         }
-      }
-
-      .lonelyboi {
-        animation: lonelyboi forwards 1.5s ease-in-out;
       }
 
       .active-reset {
@@ -557,36 +545,6 @@
       }
     }
 
-    &.getouttahere {
-      z-index: 50;
-
-      .active-reset {
-        transition: transform 0.5s ease-in-out;
-      }
-
-      .graphic-item {
-        transition-duration: 0.45s;
-
-        &.album-cover {
-        }
-
-        &.album-face {
-          transition: transform 0.5s ease-in-out;
-        }
-
-        &.longboi1,
-        &.longboi2,
-        &.medboi1,
-        &.medboi2,
-        &.shortboi1,
-        &.shortboi2 {
-          picture {
-            transition-delay: 0.3s;
-          }
-        }
-      }
-    }
-
     // SPECIALTY ALBUMS
     &.vinyl {
       .graphic-item {
@@ -612,7 +570,6 @@
       &.active {
         .album-cover {
           transform: translate3d(49%, 22%, 65vw) rotate3d(0.4, 1.3, 0, 20deg);
-          transition: transform 1s cubic-bezier(0.6, 0.25, 0.6, 1.2);
         }
 
         .album-face {
@@ -620,7 +577,6 @@
           perspective-origin: center;
           transform: translate3d(132%, 24%, 66vw);
           transform-style: preserve-3d;
-          transition: all 1s ease-in-out;
 
           @include m.breakpoint(md, min) {
             transform: translate3d(180%, 24%, 66vw);
@@ -678,7 +634,7 @@
       &.active {
         .tape-face {
           transform: translate3d(138%, 48%, 55vw) rotate3d(0, 0, 1, 22deg);
-          transition: transform 1s ease-in-out;
+          transition: transform var(--album-open) ease-in-out;
 
           @include m.breakpoint(md, min) {
             transform: translate3d(140%, 67%, 55vw) rotate3d(0, 0, 1, 52deg);
@@ -695,147 +651,32 @@
 
         .lonelyboi {
           transform: translate3d(46%, 25%, 62vw) rotate3d(2, 10, 0.1, 20deg);
-          transition: transform 1.15s ease-in-out;
-        }
-      }
-    }
-
-    &.no-jacket {
-      &.active {
-        .album-cover {
-          transform: translate3d(40%, 20%, 60vw) rotate3d(0.7, 4.5, -0.1, 9deg);
-          transition: transform 1s cubic-bezier(0.6, 0.25, 0.6, 1.2);
-
-          @media only screen and (min-width: 767px) {
-            transform: translate3d(25%, 38%, 50vw) rotate3d(0.7, 4.5, -0.1, 20deg);
-          }
-        }
-
-        .album-face {
-          transform: translate3d(132%, 20%, 60vw);
-
-          @media only screen and (min-width: 767px) {
-            transform: translate3d(105%, 40%, 50vw);
-          }
+          transition-duration: calc(var(--album-open) * 1.15);
         }
       }
     }
   }
 }
 
-// TEES STYLES
-.tee-wrap {
-  display: flex;
-  flex-direction: row;
-  flex-wrap: wrap;
-  justify-content: center;
-
-  .single-tee {
-    cursor: pointer;
-    transition: all 0.2s ease-in-out;
-    width: 80px;
-
-    @media only screen and (min-width: 786px) {
-      width: 150px;
-    }
-
-    &.rotateNone {
-      transform: rotate(0);
-    }
-
-    &.rotateLeftLess {
-      transform: rotate(-2.5deg);
-    }
-
-    &.rotateRightLess {
-      transform: rotate(2.5deg);
-    }
-
-    &.rotateLeft {
-      transform: rotate(-5deg);
-    }
-
-    &.rotateRight {
-      transform: rotate(5deg);
-    }
-
-    &.rotateLeftMore {
-      transform: rotate(-7.5deg);
-    }
-
-    &.rotateRightMore {
-      transform: rotate(7.5deg);
-    }
-
-    &:hover {
-      transform: scale(1.2) translateY(-30%);
-      z-index: 3;
-    }
-
-    img {
-      margin: 0 -15% -50%;
-      max-width: 130%;
-    }
-  }
-}
-
-.single-tee-hires-wrap,
-.album-hires-wrap {
-  align-items: center;
-  background: var(--background-modal);
-  bottom: 50vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  left: 0vw;
-  opacity: 0;
-  position: fixed;
-  right: 0vw;
-  top: 50vh;
-  transition: all 0.5s ease-in-out !important;
-  //padding: 30px;
-
-  &.active {
-    bottom: 15vh;
-    opacity: 1;
-    top: 15vh;
-    z-index: 100;
-
-    .expand-close {
-      left: 10px;
-      opacity: 1;
-      top: 10px;
-      transform: rotate(45deg);
-
-      &:hover {
-        transform: rotate(45deg) scale(1.2);
-      }
-    }
-  }
-
-  .hires-img {
-    margin: 0 auto;
-    max-height: 100%;
-
-    img {
-      max-height: 100%;
-    }
-  }
-}
-
-.album-hires-wrap {
+.album-frame {
   bottom: 50%;
   left: calc(((100vw - 100%) / 2) * -1);
+  opacity: 0;
+  pointer-events: none;
   position: absolute;
-  right: auto;
   top: 50%;
+  transition:
+    bottom var(--album-close) ease-in-out,
+    opacity var(--album-close) ease-in-out,
+    top var(--album-close) ease-in-out;
+  visibility: hidden;
   width: 100vw;
 
   &.active {
     bottom: 54%;
-    cursor: pointer;
+    opacity: 1;
     top: 2%;
-    z-index: 40;
+    visibility: visible;
 
     &.modal-wrap-2,
     &.modal-wrap-3 {
@@ -912,15 +753,63 @@
       bottom: 4% !important;
       top: 4% !important;
     }
+  }
+}
 
-    //.expand-close {
-    //  top: 10px;
-    //  left: 10px;
-    //  transform: rotate(45deg);
-    //  opacity: 1;
-    //  z-index: 55;
-    //  cursor: pointer;
-    //}
+.backdrop {
+  background: var(--background-modal);
+
+  &.active {
+    cursor: pointer;
+    pointer-events: auto;
+    z-index: 40;
+  }
+}
+
+.close-frame {
+  z-index: 60;
+
+  &.active:not(.open) {
+    opacity: 0;
+    transition:
+      opacity var(--album-close) ease-in,
+      visibility 0s var(--album-close);
+    visibility: hidden;
+
+    .close {
+      pointer-events: none;
+    }
+  }
+
+  &.open {
+    transition: none;
+  }
+}
+
+.close {
+  align-items: center;
+  background: var(--slate-main);
+  border-radius: 50%;
+  box-shadow: var(--shadow-elevation-6);
+  color: #ffffff;
+  cursor: pointer;
+  display: flex;
+  font:
+    30px/1 Arial,
+    Helvetica,
+    sans-serif;
+  height: 40px;
+  justify-content: center;
+  padding: 0;
+  pointer-events: auto;
+  position: absolute;
+  right: var(--size-3);
+  top: var(--size-2);
+  transform: rotate(-135deg);
+  width: 40px;
+
+  &:hover {
+    transform: rotate(-135deg) scale(1.1);
   }
 }
 
@@ -932,14 +821,34 @@
   font-weight: 600;
   left: 8%;
   letter-spacing: 0.04em;
+  opacity: 0;
   padding: 2px 10px;
   pointer-events: none;
   position: absolute;
   top: 6%;
-  transition: opacity 0.3s ease-in-out;
+  transition: opacity var(--motion) var(--ease-out);
   z-index: 10;
 }
 
-.active .year {
-  opacity: 0;
+@media (hover: hover) {
+  .album-group:not(.active):hover .year {
+    opacity: 1;
+  }
+}
+
+.album-group:not(.active):focus-visible .year,
+.open-year {
+  opacity: 1;
+}
+
+.open-year {
+  animation: year-in 0.4s ease-out 0.35s backwards;
+  left: var(--size-3);
+  top: calc(var(--size-2) + 8px);
+}
+
+@keyframes year-in {
+  from {
+    opacity: 0;
+  }
 }

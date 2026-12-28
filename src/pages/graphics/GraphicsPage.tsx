@@ -1,56 +1,43 @@
-import React from 'react';
+import { Suspense } from 'react';
 
-import cn from 'clsx';
 import { Outlet } from 'react-router-dom';
 
 import { Container, Divider, LinkStyled, Row, Typography } from 'src/components';
 import { GraphicsPageStyles as s } from 'src/pages';
 
+const SECTIONS = [
+  { title: 'Album Artwork', path: 'albums' },
+  { title: 'Tee Shirt Designs', path: 'tees' },
+  { title: 'Print', path: 'print' },
+  { title: 'Logos', path: 'logos' },
+  { title: 'Ads & Social', path: 'ads' },
+  { title: 'Illustrations', path: 'illustrations' },
+];
+
 function GraphicsPage() {
   return (
     <Container className={s['graphics-panel']}>
-      <Row className={cn(s['subnav-container'], s.container)}>
-        <LinkStyled to={'/graphics'}>
-          <Typography variant={'h1'} className={s['page-title']}>
-            Graphic Design
-          </Typography>
-        </LinkStyled>
+      <div data-stays>
+        <Row className={s['subnav-container']}>
+          <LinkStyled to={'/graphics'}>
+            <Typography variant={'h1'} className={s['page-title']}>
+              Graphic Design
+            </Typography>
+          </LinkStyled>
 
-        <ul className={s.subnav}>
-          <li>
-            <LinkStyled to={'/graphics/albums'} className={s['subnav-btn']}>
-              Album Artwork
-            </LinkStyled>
-          </li>
-          <li>
-            <LinkStyled to={'/graphics/tees'} className={s['subnav-btn']}>
-              Tee Shirt Designs
-            </LinkStyled>
-          </li>
-          <li>
-            <LinkStyled to={'/graphics/print'} className={s['subnav-btn']}>
-              Print
-            </LinkStyled>
-          </li>
-          <li>
-            <LinkStyled to={'/graphics/logos'} className={s['subnav-btn']}>
-              Logos
-            </LinkStyled>
-          </li>
-          <li>
-            <LinkStyled to={'/graphics/ads'} className={s['subnav-btn']}>
-              Ads &amp; Social
-            </LinkStyled>
-          </li>
-          <li>
-            <LinkStyled to={'/graphics/illustrations'} className={s['subnav-btn']}>
-              Illustrations
-            </LinkStyled>
-          </li>
-        </ul>
-      </Row>
-      <Divider spacing />
-      <Outlet />
+          <ul className={s.subnav} data-motion={'text'}>
+            {SECTIONS.map(({ title, path }) => (
+              <li key={path}>
+                <LinkStyled to={`/graphics/${path}`}>{title}</LinkStyled>
+              </li>
+            ))}
+          </ul>
+        </Row>
+        <Divider spacing />
+      </div>
+      <Suspense fallback={<div>Loading...</div>}>
+        <Outlet />
+      </Suspense>
     </Container>
   );
 }

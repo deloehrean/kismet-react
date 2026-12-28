@@ -1,7 +1,5 @@
 import React from 'react';
 
-import cn from 'clsx';
-
 import {
   Container,
   Divider,
@@ -11,12 +9,9 @@ import {
   ThemeToggle,
 } from 'src/components';
 
-export interface FooterProps {
-  color: string;
-}
-const Footer = ({ color }: FooterProps) => {
+const Footer = () => {
   return (
-    <footer className={cn(s.root, s[`${color}`])}>
+    <footer className={s.root}>
       <nav className={s.links}>
         <ul>
           <li>
@@ -33,7 +28,7 @@ const Footer = ({ color }: FooterProps) => {
         </ul>
       </nav>
       <Container>
-        <Typography variant={'caption'}>© {new Date().getFullYear()} Kismet</Typography>{' '}
+        <Typography variant={'caption'}>© {new Date().getFullYear()} Kismet</Typography>
       </Container>
       <Container>
         <ThemeToggle />

@@ -7,7 +7,6 @@ export * from './Footer';
 export * from './ImageViewer';
 export * from './Layout';
 export * from './LinkStyled';
-export * from './ListItem';
 export * from './Logo';
 export * from './NavMenu';
 export * from './PageHeading';

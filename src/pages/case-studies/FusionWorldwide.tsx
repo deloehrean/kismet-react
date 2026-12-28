@@ -92,7 +92,9 @@ const FusionWorldwideBody = () => (
         <Tile img={ProsemiServices} label={'Services'} ratio={0.8} top />
         <Tile img={ProsemiQuality} label={'Quality management'} ratio={0.8} top />
       </div>
-      <LinkStyled to={'/websites#site-prosemi'}>See Prosemi on Websites &rarr;</LinkStyled>
+      <LinkStyled to={'/websites#site-prosemi'} data-motion={'text'}>
+        See Prosemi on Websites &rarr;
+      </LinkStyled>
     </Section>
 
     <Section
@@ -104,7 +106,7 @@ const FusionWorldwideBody = () => (
     >
       <ul className={s.audit}>
         {AUDIT.map(a => (
-          <li key={a.found}>
+          <li key={a.found} data-motion={'card'}>
             <blockquote>{a.found}</blockquote>
             <p>{a.fix}</p>
             <span>{a.when}</span>
@@ -122,9 +124,9 @@ const FusionWorldwideBody = () => (
     >
       <Stats items={ROCKETCHIPS_PROMISES} source={'From the RocketChips homepage, 2023.'} />
       <div className={s.row3}>
-        <Tile img={RcCategory} label={'Category'} ratio={0.8} />
-        <Tile img={RcProduct} label={'Product'} ratio={1.14} />
-        <Tile img={RcAccount} label={'Order history'} ratio={1.14} />
+        <Tile img={RcCategory} label={'Category'} ratio={0.8} top />
+        <Tile img={RcProduct} label={'Product'} ratio={1.14} top />
+        <Tile img={RcAccount} label={'Order history'} ratio={1.14} top />
       </div>
       <Typography variant={'body2'} className={s.lead}>
         RocketChips didn’t stop there. It grew into Fusion Online, which is the next case study.

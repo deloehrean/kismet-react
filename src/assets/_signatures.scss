@@ -1,0 +1,237 @@
+@mixin signature($type, $time, $ease, $away, $rest: ()) {
+  [data-motion='#{$type}'][data-stage='in'] {
+    animation: #{$type}-in calc(#{$time} * var(--pace, 1)) $ease var(--delay) backwards;
+  }
+
+  @keyframes #{$type}-in {
+    from {
+      @include pose($away);
+    }
+
+    to {
+      @include pose($rest);
+    }
+  }
+}
+
+@mixin pose($styles) {
+  @each $property, $value in $styles {
+    #{$property}: $value;
+  }
+}
+
+$ease-settle: cubic-bezier(0.2, 0.75, 0.2, 1);
+$ease-weight: cubic-bezier(0.3, 0.3, 0.2, 1.06);
+
+[data-motion] {
+  --delay: var(--wait, 0ms);
+}
+
+[data-stage='waiting'] {
+  opacity: 0;
+}
+
+@include signature(
+  'title',
+  1s,
+  $ease-settle,
+  (
+    clip-path: inset(-40% 105% -40% -5%),
+    translate: -16px 0,
+  ),
+  (
+    clip-path: inset(-40% -5% -40% -5%),
+  )
+);
+
+@include signature(
+  'heading',
+  0.7s,
+  $ease-settle,
+  (
+    clip-path: inset(-40% 105% -40% -5%),
+    translate: -10px 0,
+  ),
+  (
+    clip-path: inset(-40% -5% -40% -5%),
+  )
+);
+
+@include signature(
+  'text',
+  0.6s,
+  $ease-settle,
+  (
+    opacity: 0,
+    translate: 0 10px,
+  )
+);
+
+@include signature(
+  'rule',
+  0.9s,
+  $ease-settle,
+  (
+    scale: 0 1,
+    transform-origin: left,
+  ),
+  (
+    transform-origin: left,
+  )
+);
+
+@include signature(
+  'window',
+  0.75s,
+  $ease-weight,
+  (
+    bottom: 10%,
+    max-height: 0%,
+    opacity: 0,
+  )
+);
+
+@include signature(
+  'photo',
+  0.55s,
+  $ease-settle,
+  (
+    opacity: 0,
+    rotate: calc(var(--side) * 2.5deg),
+    translate: calc(var(--side) * 14px) 24px,
+  )
+);
+
+@include signature(
+  'album',
+  0.9s,
+  $ease-weight,
+  (
+    opacity: 0,
+    rotate: 7deg,
+    translate: 16px 20%,
+  )
+);
+
+@include signature(
+  'card',
+  0.85s,
+  $ease-weight,
+  (
+    opacity: 0,
+    transform: perspective(900px) rotateX(-18deg),
+    transform-origin: 50% 100%,
+  ),
+  (
+    transform: perspective(900px) rotateX(0deg),
+    transform-origin: 50% 100%,
+  )
+);
+
+@include signature(
+  'stat',
+  0.7s,
+  $ease-weight,
+  (
+    clip-path: inset(0 0 100% 0),
+    translate: 0 100%,
+  ),
+  (
+    clip-path: inset(-10%),
+  )
+);
+
+@include signature(
+  'paper',
+  1s,
+  $ease-settle,
+  (
+    translate: 0 100%,
+  )
+);
+
+@include signature(
+  'tab',
+  0.6s,
+  $ease-weight,
+  (
+    opacity: 0,
+    translate: 0 100%,
+  )
+);
+
+[data-motion='logo'][data-stage='in'] {
+  animation: logo-in 0.75s ease-out var(--delay) backwards;
+}
+
+@keyframes logo-in {
+  0% {
+    opacity: 0;
+    rotate: -7deg;
+    scale: 1.35;
+  }
+
+  55% {
+    opacity: 1;
+    rotate: 1deg;
+    scale: 0.94;
+  }
+
+  78% {
+    rotate: -0.4deg;
+    scale: 1.02;
+  }
+}
+
+[data-motion='tee'] {
+  --swing: calc(var(--side, 1) * (2.5deg + var(--chance, 0.5) * 2.5deg));
+}
+
+[data-motion='tee'][data-stage='in'] {
+  animation: tee-in calc(0.9s + var(--chance) * 0.25s) ease-in-out var(--delay) backwards;
+}
+
+@keyframes tee-in {
+  0% {
+    animation-timing-function: cubic-bezier(0.5, 0, 0.9, 0.6);
+    opacity: 0;
+    rotate: calc(var(--swing) * 0.4);
+    transform-origin: 50% 0;
+    translate: 0 -44px;
+  }
+
+  24% {
+    animation-timing-function: ease-out;
+    opacity: 1;
+    rotate: var(--swing);
+    scale: 0.985 1.03;
+    transform-origin: 50% 0;
+    translate: 0 4px;
+  }
+
+  42% {
+    scale: 1;
+    translate: 0 0;
+  }
+
+  56% {
+    rotate: calc(var(--swing) * -0.5);
+    transform-origin: 50% 0;
+  }
+
+  80% {
+    rotate: calc(var(--swing) * 0.2);
+    transform-origin: 50% 0;
+  }
+}
+
+[data-leaving='page'] > *,
+[data-leaving='subpage'] [data-stays] ~ * {
+  animation: page-out 0.18s ease-in forwards;
+}
+
+@keyframes page-out {
+  to {
+    opacity: 0;
+  }
+}

@@ -5,7 +5,7 @@
   gap: var(--size-4);
   padding: var(--size-3) var(--size-2);
   position: relative;
-  transition: background 0.2s ease;
+  transition: background-color var(--motion) var(--ease-out);
 
   @media (hover: hover) {
     &:hover {
@@ -20,7 +20,6 @@
 
   @media all and (max-width: 767px) {
     align-items: flex-start;
-    //flex-direction: column;
     gap: var(--size-2);
   }
 
@@ -69,7 +68,9 @@
   flex: none;
   height: 1.75rem;
   padding: 0.4rem;
-  transition: all 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  transition:
+    background-color var(--motion) var(--ease-out),
+    transform var(--motion-slow) var(--ease-snap);
   width: 1.75rem;
 
   &:hover {
@@ -94,7 +95,7 @@
 .body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: grid-template-rows var(--motion-slow) var(--ease-out);
 
   .inner {
     min-height: 0;
@@ -123,6 +124,7 @@
   }
 }
 
-:global(.password-protected) .gated {
+:global(.password-protected) .gated,
+:global(.password-protected) .gated + hr {
   display: none;
 }

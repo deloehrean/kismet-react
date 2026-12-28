@@ -180,7 +180,7 @@ const DesignSystemBody = () => (
       <Typography variant={'body2'} className={s.lead}>
         The screenshots come from the real code, run offline against generated demo data.
       </Typography>
-      <LinkStyled to={'/websites#site-hrlogics-portal'}>
+      <LinkStyled to={'/websites#site-hrlogics-portal'} data-motion={'text'}>
         See HRL Portal on Websites &rarr;
       </LinkStyled>
     </Section>

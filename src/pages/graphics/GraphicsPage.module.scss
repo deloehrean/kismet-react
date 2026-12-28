@@ -5,6 +5,10 @@
   position: relative;
   width: 100%;
 
+  .page-title {
+    color: var(--text-primary);
+  }
+
   .subnav-container {
     align-items: center;
     display: flex;
@@ -36,32 +40,6 @@
           border-right: 1px solid #ffffff;
           padding-right: 6px;
         }
-
-        button {
-          background: none;
-          border: none;
-          color: #ffffff;
-          cursor: pointer;
-          display: block;
-          font-family: 'Titillium Web', Helvetica, Arial, sans-serif;
-          font-size: 1.1em;
-          margin: 0;
-          padding: 0;
-          transition: all 0.2s ease-in-out;
-
-          &:hover {
-            color: #ced798;
-          }
-
-          &.active {
-            color: #ffffff;
-            text-shadow: 0 0 8px #ffffff;
-          }
-
-          @media screen and (min-width: 767px) {
-            font-size: 1.1vw;
-          }
-        }
       }
     }
   }
@@ -76,7 +54,7 @@
     letter-spacing: 0.02em;
     padding: var(--size-1) var(--size-4);
     text-align: center;
-    transition: background 0.2s ease;
+    transition: background-color var(--motion) var(--ease-out);
 
     &:hover,
     &:focus-visible {
@@ -96,7 +74,8 @@
     border-radius: 6px;
     box-shadow: 0 10px 30px -14px rgba(0, 0, 0, 0.7);
     overflow: hidden;
-    transition: transform 0.2s ease;
+    position: relative;
+    transition: transform var(--motion) var(--ease-snap);
 
     @media (hover: hover) {
       &:hover {
@@ -147,8 +126,8 @@
   a {
     display: block;
     transition:
-      filter 0.25s ease,
-      transform 0.25s ease;
+      filter var(--motion) var(--ease-out),
+      transform var(--motion) var(--ease-snap);
 
     &:nth-child(odd) {
       transform: rotate(-3deg);
@@ -184,8 +163,13 @@
 }
 
 .shell {
+  background: var(--background-darker-50);
+  border: 1px solid var(--divider-dark);
+  border-radius: var(--size-2);
+  box-shadow: var(--shadow-elevation-8);
   flex: 1 1 0;
   min-width: 0;
+  padding: var(--size-3);
 }
 
 .card {

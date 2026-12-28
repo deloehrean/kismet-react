@@ -23,7 +23,6 @@ export const routes: RoutePathDefinition[] = [
     path: '/websites',
     element: <WebsitesPage />,
     title: 'Websites',
-    tree: 'websites',
     color: 'dusk',
     nav: true,
   },
@@ -31,10 +30,8 @@ export const routes: RoutePathDefinition[] = [
     path: '/graphics',
     element: <GraphicsPage />,
     title: 'Graphics',
-    tree: 'graphics',
     color: 'olive',
     nav: true,
-    // protected: isPasswordProtected(),
     children: [
       { index: true, title: 'Graphics Dashboard', Component: GraphicsDashboard, path: '' },
       {
@@ -57,8 +54,10 @@ export const routes: RoutePathDefinition[] = [
     path: '/case-studies',
     element: <CaseStudiesPage />,
     title: 'Case Studies',
-    tree: 'case-studies',
     color: 'plum',
     nav: true,
   },
 ];
+
+export const findSection = (pathname: string) =>
+  routes.find(route => route.path === `/${pathname.split('/')[1]}`);

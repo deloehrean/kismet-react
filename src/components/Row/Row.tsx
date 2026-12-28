@@ -13,7 +13,7 @@ interface RowProps {
   breakpoint?: string;
 }
 
-const Column: FC<RowProps> = ({ children, className, id, el = 'div', gap = 0, breakpoint }) => {
+const Row: FC<RowProps> = ({ children, className, id, el = 'div', gap = 0, breakpoint }) => {
   const rootClassName = cn(
     className,
     s.root,
@@ -30,4 +30,4 @@ const Column: FC<RowProps> = ({ children, className, id, el = 'div', gap = 0, br
   );
 };
 
-export default Column;
+export default Row;

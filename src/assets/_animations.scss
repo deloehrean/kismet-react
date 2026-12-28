@@ -1,32 +1,62 @@
-body,
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.25, 0.3, 0.15, 1.12);
+  --motion: 180ms;
+  --motion-big: 360ms;
+  --motion-fast: 120ms;
+  --motion-slow: 280ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body {
+    --header-ease: cubic-bezier(0.4, 0, 0.2, 1);
+    --header-time: 1s;
+    --header-wait: 0ms;
+    --login-wait: 0ms;
+
+    &.pw-compact:not(.opening) {
+      --header-ease: var(--ease-out);
+      --header-time: var(--motion-big);
+    }
+
+    &.opening {
+      --header-wait: 400ms;
+    }
+
+    &.opening.intro {
+      --header-wait: 1.2s;
+    }
+
+    &.opening.password-protected:not(.pw-compact) {
+      --header-wait: 2s;
+      --login-wait: 1.4s;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion: 0ms;
+    --motion-big: 0ms;
+    --motion-fast: 0ms;
+    --motion-slow: 0ms;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 a,
 button,
 a svg,
 button svg,
-input,
-.input,
-select,
-textarea,
-label,
-.label,
-.transition-all {
-  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-#gradientBarMove {
-  animation: gradientMove 5s ease infinite;
-}
-
-@keyframes gradientMove {
-  0% {
-    background-position: 0 50%;
-  }
-
-  50% {
-    background-position: 100% 50%;
-  }
-
-  100% {
-    background-position: 0 50%;
-  }
+input {
+  transition:
+    background-color var(--motion) var(--ease-out),
+    border-color var(--motion) var(--ease-out),
+    color var(--motion) var(--ease-out),
+    fill var(--motion) var(--ease-out),
+    opacity var(--motion) var(--ease-out),
+    transform var(--motion) var(--ease-snap);
 }

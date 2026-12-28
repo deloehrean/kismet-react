@@ -1,10 +1,9 @@
 .root {
-  //background: var(--background-gradient-primary-45);
   display: flex;
   flex-direction: row;
-  height: calc(0vh + var(--appbar-height));
+  height: var(--appbar-height);
   position: relative;
-  transition: height 1s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: height var(--header-time) var(--header-ease) var(--header-wait);
   width: 100%;
 
   .content {
@@ -27,7 +26,9 @@
     overflow: hidden;
     position: sticky;
     top: 0;
-    transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+      background-color var(--header-time) var(--header-ease),
+      height var(--header-time) var(--header-ease) var(--header-wait);
     z-index: 5;
 
     .password-bar {
@@ -60,7 +61,6 @@
           width: 11rem;
         }
         background: color-mix(in srgb, var(--text-primary) 40%, transparent);
-        transition: background 0.25s ease;
 
         &:focus,
         &:focus-visible {
@@ -72,7 +72,7 @@
         align-items: center;
         background: var(--common-black-main);
         border-radius: 50%;
-        color: var(--text-contrast);
+        color: #ffffff;
         cursor: pointer;
         display: flex;
         height: 32px;
@@ -111,10 +111,6 @@
       background: var(--webdev-page-color);
     }
 
-    &.aqua {
-      background: var(--branding-page-color);
-    }
-
     &.plum {
       background: var(--ecommerce-page-color);
     }
@@ -134,12 +130,16 @@
     position: absolute;
     right: 0;
     top: 0;
+    transition:
+      background-size var(--header-time) var(--header-ease),
+      opacity var(--header-time) var(--header-ease);
     width: 100vw;
   }
 
   .logo {
     flex: 2;
     gap: 0;
+    transition: gap var(--header-time) var(--header-ease);
     width: 100%;
 
     @media all and (max-width: 680px) {
@@ -152,7 +152,13 @@
       margin-inline: var(--size-1);
       max-height: 106px;
       max-width: 301px;
-      transition: all 1s cubic-bezier(0.4, 0, 0.2, 1);
+      transition:
+        filter var(--header-time) var(--header-ease),
+        margin var(--header-time) var(--header-ease),
+        max-height var(--header-time) var(--header-ease),
+        max-width var(--header-time) var(--header-ease),
+        opacity var(--header-time) var(--header-ease),
+        transform var(--header-time) var(--header-ease);
       width: 100%;
 
       svg {
@@ -173,6 +179,9 @@
     justify-content: flex-start;
     margin-inline: auto;
     max-width: 2000px;
+    transition:
+      gap var(--header-time) var(--header-ease),
+      max-width var(--header-time) var(--header-ease);
     width: 100vw;
 
     @media all and (max-width: 680px) {
@@ -204,6 +213,10 @@
       min-width: 0;
       opacity: 0;
       overflow: hidden;
+      transition:
+        max-width var(--header-time) var(--header-ease),
+        min-width var(--header-time) var(--header-ease),
+        opacity var(--header-time) var(--header-ease);
     }
 
     .login {
@@ -211,7 +224,10 @@
       filter: blur(100px);
       max-height: 0;
       opacity: 0;
-      transition: all 0.85s ease-in-out;
+      transition:
+        filter var(--header-time) var(--header-ease) var(--login-wait),
+        max-height var(--header-time) var(--header-ease) var(--login-wait),
+        opacity var(--header-time) var(--header-ease) var(--login-wait);
 
       @media all and (max-width: 680px) {
         align-items: center;
@@ -295,8 +311,6 @@
 :global(.password-protected) {
   .root {
     height: calc((100vh + 500px) / 2);
-    //min-height: 550px;
-    transition-delay: 2s;
 
     @media all and (max-width: 680px) {
       height: calc((100vh + 760px) / 2);
@@ -315,7 +329,6 @@
     .spacer {
       box-shadow: var(--shadow-elevation-14);
       height: 3.2rem;
-      transition-delay: 2s;
     }
 
     .content {
@@ -341,7 +354,6 @@
 
         .logo {
           gap: var(--size-3);
-          transition-duration: 1s;
 
           @media all and (max-width: 680px) {
             padding-inline: var(--size-3);
@@ -361,7 +373,6 @@
           filter: blur(0);
           max-height: 300px;
           opacity: 1;
-          transition-delay: 2s;
         }
 
         .resume {
@@ -396,11 +407,9 @@
   &:global(.pw-compact) {
     .root {
       height: calc(var(--appbar-height) + 3.2rem);
-      transition-delay: 0s;
     }
 
     .spacer {
-      transition-delay: 0s;
     }
 
     @media all and (max-width: 680px) {
@@ -448,7 +457,6 @@
             max-width: 140px;
           }
           margin-inline: var(--size-1);
-          transition-duration: 0.4s;
         }
       }
 
@@ -456,7 +464,6 @@
         filter: blur(40px);
         max-height: 0;
         opacity: 0;
-        transition-delay: 0s;
       }
 
       .divider {
@@ -473,38 +480,33 @@
       min-width: 0;
       opacity: 0;
       overflow: hidden;
-      transition-delay: 0s;
     }
 
     .spacer {
       overflow: visible;
     }
   }
+}
 
-  &:global(.pw-loading) {
-    .root {
-      height: 100vh;
+:global(body.opening.pw-loading) {
+  .root {
+    height: 100vh;
+  }
 
-      .spacer {
-        height: 0;
-      }
+  .spacer {
+    height: 0;
+  }
 
-      .content {
-        .password-wrap {
-          .logo {
-            a {
-              filter: blur(100px);
-              opacity: 0;
-              transform: scale(2);
-            }
-          }
+  .content .password-wrap {
+    .logo a {
+      filter: blur(100px);
+      opacity: 0;
+      transform: scale(2);
+    }
 
-          .login {
-            max-height: 0;
-            opacity: 0;
-          }
-        }
-      }
+    .login {
+      max-height: 0;
+      opacity: 0;
     }
   }
 }
@@ -527,10 +529,6 @@ button[type='submit'] {
   &:hover {
     background: var(--primary-main);
   }
-}
-
-.login-transition {
-  transition: all 1s cubic-bezier(0.4, 0, 0.2, 1) !important;
 }
 
 @keyframes bgSlide {

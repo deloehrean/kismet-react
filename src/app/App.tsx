@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 
-import { Outlet, useLocation } from 'react-router-dom';
+import { useLocation, useRoutes } from 'react-router-dom';
 
 import { Layout } from 'src/components';
 import { resolveAccess } from 'src/lib/access';
-import { RoutePathDefinition } from 'src/lib/routes/RoutePathDefinition';
-import { routes } from 'src/lib/routes/routes';
-
-const isHome = (path: string) => path === '/' || path === '/home';
+import { finishOpening, isHome, playOpening } from 'src/lib/opening';
+import type { RoutePathDefinition } from 'src/lib/routes/RoutePathDefinition';
+import { findSection, routes } from 'src/lib/routes/routes';
+import { usePageExit } from 'src/lib/usePageExit';
 
 const SITE_TITLE = 'Andrew Loehr Portfolio - Kismet';
 
@@ -15,32 +15,29 @@ const pageTitle = (path: string) => {
   if (isHome(path)) {
     return SITE_TITLE;
   }
-  const [top, child] = path.split('/').filter(Boolean);
-  const section = routes.find(route => route.path === `/${top}`);
-  const children = section?.children as RoutePathDefinition[] | undefined;
-  const page = child ? children?.find(c => c.path === child) : section;
-  return `${page?.title ?? 'Not Found'} | ${SITE_TITLE}`;
+  const section = findSection(path);
+  const children: RoutePathDefinition[] = section?.children ?? [];
+  const child = path.split('/')[2];
+  const title = child ? children.find(route => route.path === child)?.title : section?.title;
+  return `${title ?? 'Not Found'} | ${SITE_TITLE}`;
 };
 
 function App() {
-  const { pathname, hash } = useLocation();
+  const { pathname } = useLocation();
+  const { shownLocation, leaving } = usePageExit();
   const actedOn = useRef(pathname);
 
   useEffect(() => {
     document.body.classList.remove('loading');
     const unlocked = resolveAccess();
-    setTimeout(() => {
-      document.body.classList.remove('pw-loading');
-    }, 1000);
     if (unlocked) {
       if (isHome(pathname)) {
         document.body.classList.add('intro');
       }
-      return;
-    }
-    if (!isHome(pathname)) {
+    } else if (!isHome(pathname)) {
       document.body.classList.add('pw-compact');
     }
+    return playOpening();
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
@@ -53,18 +50,18 @@ function App() {
       return;
     }
     actedOn.current = pathname;
+    finishOpening();
     document.body.classList.add('pw-compact');
     document.body.classList.remove('intro');
-    if (!hash) {
-      window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
-    }
-  }, [pathname, hash]);
+  }, [pathname]);
 
-  return (
-    <Layout>
-      <Outlet />
-    </Layout>
-  );
+  useEffect(() => {
+    if (!shownLocation.hash) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+  }, [shownLocation.pathname, shownLocation.hash]);
+
+  return <Layout leaving={leaving}>{useRoutes(routes, shownLocation)}</Layout>;
 }
 
 export default App;

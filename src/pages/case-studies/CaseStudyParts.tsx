@@ -6,8 +6,8 @@ import { CaseStudiesStyles as s } from 'src/pages/case-studies';
 type TileProps = { img: string; label: string; ratio?: number; top?: boolean };
 
 export const Tile = ({ img, label, ratio = 1, top }: TileProps) => (
-  <figure className={s.tile}>
-    <Zoomable img={img} title={label}>
+  <figure className={s.tile} data-motion={'photo'}>
+    <Zoomable img={img} title={label} isFullPage={top}>
       <img
         src={img}
         alt={label}
@@ -47,7 +47,7 @@ export const Section = ({ eyebrow, title, lead, figure, children }: SectionProps
   );
 
   return (
-    <section className={s.section}>
+    <section className={s.section} data-story>
       {figure ? (
         <div className={s.split}>
           {head}
@@ -67,20 +67,24 @@ export const Stats = ({ items, source }: StatsProps) => (
   <React.Fragment>
     <dl className={s.stats}>
       {items.map(({ value, label }) => (
-        <div key={label}>
+        <div key={label} data-motion={'stat'}>
           <dt>{label}</dt>
           <dd>{value}</dd>
         </div>
       ))}
     </dl>
-    {source && <p className={s.source}>{source}</p>}
+    {source && (
+      <p className={s.source} data-motion={'text'}>
+        {source}
+      </p>
+    )}
   </React.Fragment>
 );
 
 type CodeProps = { code: string; highlight?: string; label: string };
 
 export const Code = ({ code, highlight, label }: CodeProps) => (
-  <figure className={s.code}>
+  <figure className={s.code} data-motion={'card'}>
     <pre>
       <code>
         {highlight

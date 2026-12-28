@@ -1,113 +1,94 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 
 import cn from 'clsx';
 import { createPortal } from 'react-dom';
 
 import { ImageViewerStyles as s } from 'src/components';
 
-export type ViewerImage = { img: string; title: string; meta?: string; background?: string };
+export type ViewerImage = {
+  img: string;
+  title: string;
+  meta?: string;
+  background?: string;
+  isFullPage?: boolean;
+};
 
 type ImageViewerProps = {
   image: ViewerImage | null;
   onClose: () => void;
 };
 
-const CLOSE_MS = 300;
-
 const ImageViewer = ({ image, onClose }: ImageViewerProps) => {
-  const [shown, setShown] = useState<ViewerImage | null>(image);
-  const [visible, setVisible] = useState(false);
-  const [loaded, setLoaded] = useState<string | null>(null);
-  const closeRef = useRef<HTMLButtonElement>(null);
-  const current = image ?? shown;
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const [lastImage, setLastImage] = useState(image);
+  const isOpen = image !== null;
+
+  if (image && image !== lastImage) {
+    setLastImage(image);
+  }
 
   useEffect(() => {
-    if (!image) {
-      setVisible(false);
-      const unmount = window.setTimeout(() => setShown(null), CLOSE_MS);
-      return () => window.clearTimeout(unmount);
+    if (isOpen) {
+      dialogRef.current?.showModal();
+    } else {
+      dialogRef.current?.close();
     }
-    setShown(image);
-    const opener = document.activeElement as HTMLElement | null;
-    let frame = requestAnimationFrame(() => {
-      frame = requestAnimationFrame(() => {
-        setVisible(true);
-        closeRef.current?.focus();
-      });
-    });
-    const close = (event: KeyboardEvent) => event.key === 'Escape' && onClose();
-    window.addEventListener('keydown', close);
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('keydown', close);
-      opener?.focus();
-    };
-  }, [image, onClose]);
+  }, [isOpen]);
 
-  if (!current) {
+  if (!lastImage) {
     return null;
   }
 
+  const { img, title, meta, background, isFullPage } = lastImage;
+
   return createPortal(
-    <div
-      className={cn(s.root, visible && image && s.active)}
-      role={'dialog'}
-      aria-modal
-      aria-label={current.title}
-      aria-hidden={!image}
+    <dialog
+      className={cn(s.root, isFullPage && s['full-page'])}
+      aria-label={title}
+      onClose={onClose}
+      ref={dialogRef}
     >
-      <button
-        type={'button'}
-        className={s.backdrop}
-        onClick={onClose}
-        aria-label={`Close ${current.title}`}
-        tabIndex={image ? 0 : -1}
-        ref={closeRef}
-      >
+      <button type={'button'} className={s.surface} onClick={onClose} aria-label={`Close ${title}`}>
         <img
-          key={current.img}
-          src={current.img}
-          alt={current.title}
-          className={cn(current.background && s.matted, loaded === current.img && s.loaded)}
-          style={{ background: current.background }}
-          onLoad={() => setLoaded(current.img)}
+          key={img}
+          src={img}
+          alt={title}
+          className={cn(background && s.matted)}
+          style={{ background }}
         />
         <span className={s.caption}>
-          <strong>{current.title}</strong>
-          {current.meta && ` · ${current.meta}`}
+          <strong>{title}</strong>
+          {meta && ` · ${meta}`}
         </span>
         <span className={s.close} aria-hidden>
           +
         </span>
       </button>
-    </div>,
+    </dialog>,
     document.body,
   );
 };
 
-type ZoomableProps = {
-  img: string;
-  title: string;
-  meta?: string;
-  background?: string;
+type ZoomableProps = ViewerImage & {
   className?: string;
   children: React.ReactNode;
 };
 
-export const Zoomable = ({ img, title, meta, background, className, children }: ZoomableProps) => {
-  const [open, setOpen] = useState(false);
-  const close = React.useCallback(() => setOpen(false), []);
+export const Zoomable = ({ className, children, ...image }: ZoomableProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+  const close = useCallback(() => setIsOpen(false), []);
+
   return (
     <React.Fragment>
       <button
         type={'button'}
         className={cn(s.zoomable, className)}
-        onClick={() => setOpen(true)}
-        aria-label={`Open ${title}`}
+        onClick={() => setIsOpen(true)}
+        aria-label={`Open ${image.title}`}
       >
         {children}
       </button>
-      <ImageViewer image={open ? { img, title, meta, background } : null} onClose={close} />
+      <ImageViewer image={isOpen ? image : null} onClose={close} />
     </React.Fragment>
   );
 };

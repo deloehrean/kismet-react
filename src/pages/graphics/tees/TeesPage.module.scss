@@ -8,44 +8,28 @@
   .single-tee {
     cursor: pointer;
     position: relative;
-    transition: all 0.2s ease-in-out;
+    transform: rotate(var(--tilt));
+    transition: transform var(--motion) var(--ease-snap);
     width: 80px;
 
     @media only screen and (min-width: 786px) {
       width: 150px;
     }
 
-    &.rotateNone {
-      transform: rotate(0);
-    }
-
-    &.rotateLeftLess {
-      transform: rotate(-2.5deg);
-    }
-
-    &.rotateRightLess {
-      transform: rotate(2.5deg);
-    }
-
-    &.rotateLeft {
-      transform: rotate(-5deg);
-    }
-
-    &.rotateRight {
-      transform: rotate(5deg);
-    }
-
-    &.rotateLeftMore {
-      transform: rotate(-7.5deg);
-    }
-
-    &.rotateRightMore {
-      transform: rotate(7.5deg);
-    }
-
     &:hover {
       transform: scale(1.2) translateY(-30%);
       z-index: 3;
+    }
+
+    @media (hover: hover) {
+      &:hover .year {
+        opacity: 1;
+      }
+    }
+
+    &:active .year,
+    &:focus-visible .year {
+      opacity: 1;
     }
 
     img {
@@ -63,9 +47,11 @@
   font-weight: 600;
   left: 50%;
   letter-spacing: 0.04em;
+  opacity: 0;
   padding: 1px 8px;
   pointer-events: none;
   position: absolute;
   top: 0;
   transform: translateX(-50%);
+  transition: opacity var(--motion) var(--ease-out);
 }

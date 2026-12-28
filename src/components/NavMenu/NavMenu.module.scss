@@ -1,91 +1,164 @@
 @use 'src/assets/mixins' as m;
 
 .root {
-  border-radius: var(--size-1);
   display: flex;
-  flex-direction: column;
   gap: 0;
   margin-inline: var(--size-2);
-
-  @include m.breakpoint(md, min) {
-    gap: var(--size-2);
-  }
 
   @include m.breakpoint('380px', min) {
     gap: var(--size-1);
   }
 
-  .list-wrap {
-    border-radius: var(--size-1);
+  @media all and (max-width: 960px) {
+    gap: 2px;
+    margin-inline: var(--size-1);
+  }
 
-    &.active {
-      background: var(--background-darker-25);
-      border: 1px solid var(--divider);
+  p {
+    font-family: var(--font-fancy), sans-serif;
+  }
+}
 
-      > li:first-of-type {
-        background: var(--primary-main);
+.tab {
+  display: flex;
+  height: 48px;
+  padding: calc(var(--size-1) / 2) var(--size-1);
 
-        a,
-        svg {
-          color: var(--primary-contrast);
-        }
-      }
-    }
+  @include m.breakpoint(sm, min) {
+    padding-inline: var(--size-2);
+  }
 
-    .list-wrap.active {
-      background: var(--background-darker-75);
+  @media all and (max-width: 960px) {
+    padding: 0;
+  }
 
-      > li {
-        background: var(--action-selected);
+  &::after {
+    content: '';
+    height: 0;
+    left: 0;
+    margin-top: 44px;
+    pointer-events: none;
+    position: absolute;
+    width: 100vw;
+    z-index: 2;
+  }
 
-        a,
-        svg {
-          color: var(--text-primary);
-        }
+  &.active::after {
+    height: var(--main-body-max-height);
+    opacity: 0;
+    transition:
+      height var(--motion) var(--ease-out),
+      opacity var(--motion-big) var(--ease-out);
+    z-index: 4;
+  }
+
+  a {
+    align-self: center;
+    color: var(--text-primary);
+    padding: 10px var(--size-1);
+
+    @media (hover: hover) {
+      &:hover {
+        color: var(--text-primary);
+        opacity: 0.8;
       }
     }
   }
 
-  .list {
-    gap: 1px;
-    max-height: 500px;
+  &.active a {
+    color: var(--text-primary);
+  }
+
+  &.rust,
+  &.rust::after {
+    background: var(--home-page-color);
+  }
+
+  &.olive,
+  &.olive::after {
+    background: var(--graphics-page-color);
+  }
+
+  &.dusk,
+  &.dusk::after {
+    background: var(--webdev-page-color);
+  }
+
+  &.plum,
+  &.plum::after {
+    background: var(--ecommerce-page-color);
+  }
+}
+
+.rest {
+  display: inline-grid;
+  grid-template-columns: 1fr;
+
+  > span {
+    min-width: 0;
     overflow: hidden;
-    padding: var(--size-1) calc(var(--size-1) / 2);
+    white-space: nowrap;
+  }
+}
 
-    .list {
-      padding: calc(var(--size-1) / 2);
-
-      li {
-        p {
-          font-size: 13px;
-        }
-      }
-    }
+@media all and (max-width: 960px) {
+  .tab a {
+    align-items: center;
+    align-self: flex-start;
+    display: flex;
+    height: 44px;
+    justify-content: center;
+    min-width: 44px;
+    padding: 0;
+    transition: padding var(--motion-slow) var(--ease-out);
   }
 
-  &.tabs {
-    border-radius: 0;
-    flex-direction: row;
+  .rest {
+    grid-template-columns: 0fr;
+    transition: grid-template-columns var(--motion-slow) var(--ease-out);
+  }
 
-    p {
-      font-family: var(--font-fancy), sans-serif;
-    }
+  .initial {
+    display: inline-block;
+    transition: translate var(--motion-slow) var(--ease-out);
+    translate: var(--initial-x, 0) var(--initial-y, 0);
+  }
 
-    .tabs {
-      border-radius: 0;
-      padding: calc(var(--size-1) / 2) var(--size-1);
+  [data-initial='W'] {
+    --initial-x: -1.5px;
+    --initial-y: 2.5px;
+  }
 
-      @include m.breakpoint(sm, min) {
-        padding: calc(var(--size-1) / 2) var(--size-2);
+  [data-initial='K'] {
+    --initial-x: -3px;
+    --initial-y: 1.5px;
+  }
+
+  [data-initial='G'] {
+    --initial-x: -3px;
+    --initial-y: 3.5px;
+  }
+
+  [data-initial='C'] {
+    --initial-x: -7.5px;
+  }
+
+  @media (hover: hover) and (min-width: 480px) {
+    .tab:hover,
+    .tab:focus-within {
+      a {
+        padding-inline: var(--size-2);
+        transition-timing-function: var(--ease-snap);
       }
-    }
 
-    @media all and (max-width: 960px) {
-      gap: 2px;
-      margin-inline: var(--size-1);
+      .rest {
+        grid-template-columns: 1fr;
+        transition-timing-function: var(--ease-snap);
+      }
 
-      .tabs {
-        padding: 0;
+      .initial {
+        transition-timing-function: var(--ease-snap);
+        translate: none;
       }
     }
   }

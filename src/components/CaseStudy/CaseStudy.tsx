@@ -4,7 +4,7 @@ import cn from 'clsx';
 
 import { CaseStudyStyles as s, Divider, Typography } from 'src/components';
 import ChevronIcon from 'src/components/icons/ChevronIcon';
-import { useIsMobile } from 'src/lib/useBreakpoint';
+import { useIsMobile } from 'src/lib/useMediaQuery';
 
 interface CaseStudyProps {
   id: string;
@@ -61,6 +61,7 @@ const CaseStudy: FC<CaseStudyProps> = ({
             className={cn(s.mark, markInset && s['mark-inset'])}
             src={mark}
             alt={markAlt}
+            data-motion={'logo'}
             style={markFill ? { background: markFill } : undefined}
           />
           <div className={s.titles}>
@@ -92,7 +93,7 @@ const CaseStudy: FC<CaseStudyProps> = ({
             </Typography>
             {!mobile && <Typography variant={'body2'}>{summary}</Typography>}
           </div>
-          <span className={s.chevron} aria-hidden>
+          <span className={s.chevron} data-motion={'text'} aria-hidden>
             <ChevronIcon direction={'down'} />
           </span>
         </header>

@@ -1,8 +1,4 @@
-@use 'src/assets/mixins' as m;
-
 .root {
-  @include m.page-fade-in;
-
   display: flex;
   flex-direction: column;
   gap: var(--size-4);
@@ -15,21 +11,29 @@
 }
 
 .grid {
-  column-gap: var(--size-3);
-  columns: 4 240px;
+  align-items: start;
+  display: grid;
+  gap: var(--size-3);
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-flow: column;
 
   @media (max-width: 600px) {
-    column-gap: var(--size-2);
-    columns: 2;
+    gap: var(--size-2);
   }
 }
 
+.column {
+  display: flex;
+  flex-direction: column;
+  gap: var(--size-3);
+}
+
 .piece {
-  break-inside: avoid;
   display: flex;
   flex-direction: column;
   gap: var(--size-1);
-  margin: 0 0 var(--size-3);
+  margin: 0;
+  position: relative;
 
   button {
     all: unset;
@@ -38,7 +42,7 @@
     cursor: zoom-in;
     display: block;
     overflow: hidden;
-    transition: transform 0.2s ease;
+    transition: transform var(--motion) var(--ease-snap);
 
     @media (hover: hover) {
       &:hover {

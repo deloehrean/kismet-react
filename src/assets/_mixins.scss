@@ -44,15 +44,10 @@ $breakpoints: (
   }
 }
 
-@mixin page-fade-in {
-  animation: page-fade-in 1s ease 0.5s both;
-
-  @keyframes page-fade-in {
-    from {
-      opacity: 0;
-    }
-    to {
-      opacity: 1;
+@mixin gaps {
+  @for $size from 0 through 12 {
+    &.gap-#{$size} {
+      gap: var(--size-#{$size}, 0);
     }
   }
 }

@@ -6,6 +6,8 @@ import { defineConfig, loadEnv } from 'vite';
 import checker from 'vite-plugin-checker';
 import svgr from 'vite-plugin-svgr';
 
+import imageSizes from './image-sizes';
+
 // Open localhost instead of 127.0.0.1
 dns.setDefaultResultOrder('verbatim');
 
@@ -18,7 +20,12 @@ const config = defineConfig(({ mode }) => {
 
   return {
     base: '/',
-    plugins: [react(), svgr(), checker({ typescript: true, enableBuild: false })],
+    plugins: [
+      react(),
+      svgr(),
+      imageSizes(resolvePath('src/assets/images')),
+      checker({ typescript: true, enableBuild: false }),
+    ],
     build: {
       sourcemap: isSourcemapEnabled,
       commonjsOptions: {
