@@ -11,9 +11,13 @@ import fusionOnline from 'src/pages/case-studies/FusionOnline';
 import fusionWorldwide from 'src/pages/case-studies/FusionWorldwide';
 import hrlogics from 'src/pages/case-studies/HRlogics';
 import poppyParliament from 'src/pages/case-studies/PoppyParliament';
+import rentAgainst from 'src/pages/case-studies/RentAgainst';
 import solstice from 'src/pages/case-studies/Solstice';
+import villaged from 'src/pages/case-studies/Villaged';
 
 const CASES = [
+  rentAgainst,
+  villaged,
   fusionWorldwide,
   fusionOnline,
   hrlogics,
