@@ -30,17 +30,17 @@ const WORK = [
   {
     to: '/case-studies',
     title: 'Case Studies',
-    body: 'How I took platforms, design systems, and brands from the first audit to launch.',
+    body: 'The long version. What was broken when I got there, what I changed, and how it held up, for platforms, design systems, and brands I took from the first audit to launch.',
   },
   {
     to: '/websites',
     title: 'Websites',
-    body: 'Apps, stores, marketing sites, and compliance platforms I designed and built.',
+    body: 'Apps, stores, marketing sites, and compliance platforms I designed and built, for everyone from a neighborhood massage studio to a $3 billion parts distributor.',
   },
   {
     to: '/graphics',
     title: 'Graphics',
-    body: 'Two decades of logos, print, ads, album art, and tee shirts.',
+    body: 'It started with album covers and a whole lot of tee shirts for bands. Two decades later, it also covers logos, print, ads, and illustrations for pubs, pets, and chess sets.',
   },
 ];
 
@@ -95,8 +95,9 @@ function HomePage() {
           <Typography variant="h5">Hiring for a product role?</Typography>
           <Typography variant="body2">
             I&rsquo;m looking for my next Director of Product role at a mid-size company, remote,
-            ideally in HR/compliance SaaS or e-commerce. The resume below has the full history, and
-            the case studies show how the work actually turned out.
+            ideally in HR/compliance SaaS or e-commerce. I&rsquo;ve set the roadmap, led the team,
+            and reviewed the code, often on the same product. The resume below has the full history,
+            and the case studies show how the work actually turned out.
           </Typography>
           <LinkStyled to={'/case-studies'}>See a case study →</LinkStyled>
         </section>

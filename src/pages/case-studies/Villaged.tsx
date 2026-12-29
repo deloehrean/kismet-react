@@ -88,7 +88,7 @@ const VillagedBody = () => (
       eyebrow={'03 — The rebuild'}
       title={'A new front end, one screen at a time'}
       lead={
-        'I’m moving the whole member side out of the old PHP pages and into React, on Constellation, my own component library. Laravel stayed and became the API, which I extended so each new screen gets clean data to work with: sign-up, onboarding, matching, messaging, and profiles. Because Constellation is built on tokens, the entire brand lives in one stylesheet, and dark mode only has to name the colors that change.'
+        'I’m moving the whole member side out of the old PHP pages and into React, on Constellation, my own component library. Laravel stayed and became the API, which I extended so each new screen gets clean data to work with: sign-up, onboarding, matching, messaging, and profiles. Because Constellation is built on tokens, the entire brand lives in one stylesheet, and dark mode only names what changes.'
       }
     >
       <Stats items={REBUILD} source={'From the two repositories, November and December 2026.'} />
@@ -159,7 +159,7 @@ const VillagedBody = () => (
       eyebrow={'07 — Where it stands'}
       title={'From the first hello to the last email'}
       lead={
-        'I designed the brand, and I’m rebuilding everything a mom sees and touches, along with the API those screens run on. Signing up, onboarding, matching, messaging, profiles, and emails are built. It’s still in development.'
+        'I designed the brand, and I’m rebuilding everything a mom sees and touches, along with the API those screens run on. Signing up, onboarding, matching, messaging, profiles, and emails are all built. It’s still in development, though, so consider this one a work in progress.'
       }
     >
       <Typography variant={'body2'} className={s.lead}>

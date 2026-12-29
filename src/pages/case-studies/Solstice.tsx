@@ -25,7 +25,7 @@ const SolsticeBody = () => (
       eyebrow={'02 — The redesign'}
       title={'The same studio, a modern site'}
       lead={
-        'I gathered the old site’s files and copy and redesigned it as a modern, responsive site, cutting the fat and filling in what the original was missing. The logo and colors came with the studio. My work was the website, and I wanted it to feel like the same place her clients already knew.'
+        'I gathered the old site’s files and copy and redesigned it as a modern, responsive site, cutting the fat and filling in what the original was missing. The logo and colors came with the studio. My work was the website, and I wanted it to feel like the same place her clients already knew, only easier to find your way around.'
       }
     >
       <div className={s.pair}>

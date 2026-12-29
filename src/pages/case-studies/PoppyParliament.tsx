@@ -74,7 +74,7 @@ const PoppyParliamentBody = () => (
       eyebrow={'01 — The mark'}
       title={'Three routes, one poppy'}
       lead={
-        'Early directions explored the pub name, the flower, and the parliament reference. I went with the route that keeps the poppy as a standalone mark, because a pub’s logo has to work everywhere: on a menu, a tee, a gift card, and all the way down to the size of a stamp.'
+        'Early directions explored the pub name, the flower, and the parliament reference. I went with the route that keeps the poppy as a standalone mark, because a pub’s logo has to work everywhere: on a menu, a tee, a gift card, and all the way down to something the size of a postage stamp.'
       }
     >
       <div className={cn(s.row3, s.concepts)}>
@@ -101,7 +101,13 @@ const PoppyParliamentBody = () => (
       </div>
     </Section>
 
-    <Section eyebrow={'02 — Palette & type'} title={'Four colors, four faces'}>
+    <Section
+      eyebrow={'02 — Palette & type'}
+      title={'Four colors, four faces'}
+      lead={
+        'Poppy red does the shouting, and two browns that are nearly black do the work black usually would, only warmer. The four typefaces each have a job of their own, from headlines you can read across the bar to the small print on a beer list, so a menu and a rugby poster can look nothing alike and still come from the same pub.'
+      }
+    >
       <div className={s.swatches}>
         {PALETTE.map(c => (
           <div key={c.hex} className={s.swatch} data-motion={'card'}>
@@ -125,7 +131,7 @@ const PoppyParliamentBody = () => (
       eyebrow={'03 — In the wild'}
       title={'Merch, print, and gift cards'}
       lead={
-        'The same two colors and the standalone mark carried across everything guests could hold, wear, or give.'
+        'The same two colors and the standalone mark carried across everything guests could hold, wear, or give. A tee or a gift card goes home with somebody, so the poppy had to say where it came from all on its own.'
       }
     >
       <div className={s.row3}>
@@ -135,7 +141,8 @@ const PoppyParliamentBody = () => (
       </div>
       <Typography variant={'body2'} className={s.lead}>
         The menus were where the identity did its everyday work: four lists, reprinted every time
-        the taps changed.
+        the taps changed. It isn&rsquo;t the glamorous part of a brand, but it&rsquo;s the part
+        everybody at the bar actually reads.
       </Typography>
       <div className={s.row4}>
         <Tile img={MenuDraft} label={'Draft list'} ratio={0.71} />

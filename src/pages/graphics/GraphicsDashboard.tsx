@@ -88,14 +88,16 @@ function GraphicsDashboard() {
   return (
     <Column gap={4} className={s.cards}>
       <Typography variant={'body1'}>
-        A few favorites from each collection. Every card links to the full set.
+        Before the platforms and the portals, there were bands that needed album covers and tee
+        shirts. These are a few favorites from each collection, and every card links to the full
+        set.
       </Typography>
       <Row className={s.row} gap={2} breakpoint={'md'}>
         <GalleryCard
           title={'Albums'}
           overline={'CD, vinyl, and cassette'}
           body={
-            'Starting in 2000, I designed album artwork for bands from all over the country. It let me use both digital and illustrative skills and really stretch the imagination.'
+            'Starting in 2000, I designed album artwork for bands from all over the country. It let me use both digital and illustrative skills and really stretch the imagination. A few of them are for my own bands, which made me the pickiest client on the list.'
           }
           to={'/graphics/albums'}
           preview={
@@ -138,11 +140,11 @@ function GraphicsDashboard() {
           title={'Print'}
           overline={'Cards, menus, signs, and booths'}
           body={
-            'I’ve designed business cards, menus, signage, and corporate branding, from band concert fliers in 2005 to trade-show booths in 2025.'
+            'I’ve designed business cards, menus, signage, and corporate branding, from band posters in 2003 to trade-show booths in 2025. There’s no undo once it’s on paper, so every detail has to be right before it goes to print.'
           }
           to={'/graphics/print'}
           thumbs={[
-            { img: GilbertExhibitFlyer, alt: 'Gilbert Exhibition flyer' },
+            { img: GilbertExhibitFlyer, alt: 'Gilbert Exhibition flier' },
             {
               img: GiftCards,
               alt: 'The Poppy & Parliament afternoon tea gift card',
@@ -156,7 +158,7 @@ function GraphicsDashboard() {
           title={'Logos'}
           overline={'Marks and identity systems'}
           body={
-            'I designed the HRlogics mark and every product logo in its suite, along with marks for my own clients at Kismet and for agency clients at fishbat.'
+            'I finished the HRlogics hive and designed every product logo in its suite, along with marks for my own clients at Kismet and for agency clients at fishbat. A good one has to work on a sign, a tee, and a browser tab.'
           }
           to={'/graphics/logos'}
           framed
@@ -173,7 +175,7 @@ function GraphicsDashboard() {
           title={'Ads & Social'}
           overline={'Social, display, and email'}
           body={
-            'I’ve designed social posts, display ads, and email campaigns for Kismet clients, for agency clients at fishbat, and for LocoX, each one sized for the platform it ran on.'
+            'I’ve designed social posts, display ads, and email campaigns for Kismet clients, for agency clients at fishbat, and for LocoX, each one sized for the platform it ran on. An ad gets about a second before somebody scrolls past it, so each one sticks to a single idea.'
           }
           to={'/graphics/ads'}
           thumbs={[
@@ -187,7 +189,7 @@ function GraphicsDashboard() {
           title={'Illustrations'}
           overline={'Sketch to final color'}
           body={
-            'Mascots and characters I drew, from the first pencil sketch to the finished color art.'
+            'Mascots and characters I drew, from the first pencil sketch to the finished color art. Plenty of them ended up on tees and album covers, and a couple, like Earl and Flo, went to work for restaurants.'
           }
           to={'/graphics/illustrations'}
           thumbs={[

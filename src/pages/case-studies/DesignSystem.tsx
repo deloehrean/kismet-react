@@ -143,7 +143,8 @@ const DesignSystemBody = () => (
       </div>
       <Typography variant={'body2'} className={s.lead}>
         HRL Portal’s user and organization dialogs became the template every form in a dialog
-        follows.
+        follows, so building the next one starts from something that already works instead of a
+        blank file.
       </Typography>
       <div className={s.pair}>
         <Tile

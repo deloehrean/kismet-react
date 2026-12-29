@@ -280,7 +280,7 @@ function AdsPage() {
     <GalleryPage
       title={'Ads & Social'}
       intro={
-        'Social posts, display ads, and email campaigns I designed for my own clients at Kismet, for agency clients at fishbat, and for LocoX as its in-house designer, each built to its platform’s sizes.'
+        'Social posts, display ads, and email campaigns I designed for my own clients at Kismet, for agency clients at fishbat, and for LocoX, where I made more than 400 of them as the in-house designer. The subjects run from motocross gear to a loop that helps cats feel better, but the job is always the same: one idea, said quickly, with an obvious next step.'
       }
       items={ITEMS}
     />

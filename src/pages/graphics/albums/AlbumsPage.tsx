@@ -3,8 +3,9 @@ import { useRef, useState } from 'react';
 import cn from 'clsx';
 import { flushSync } from 'react-dom';
 
-import { Row, Typography } from 'src/components';
+import { Row } from 'src/components';
 import { onEnterOrSpace } from 'src/lib/utils';
+import GalleryIntro from 'src/pages/graphics/gallery/GalleryIntro';
 
 import AlbumPieces from './AlbumPieces';
 import { albums } from './albums';
@@ -55,66 +56,71 @@ function AlbumsPage() {
     openIndex === index ? closeAlbum() : openAlbum(index, album);
 
   return (
-    <section className={s['albums-content']}>
-      <Typography variant={'h4'} gutter>
-        Album Artwork
-      </Typography>
+    <section>
+      <GalleryIntro title={'Album Artwork'}>
+        CDs, vinyl, and cassettes I designed between 2005 and 2017, for other people’s bands and for
+        a few of my own. An album is more than its cover, so I designed each one as a whole package,
+        right down to the face of the disc. Click on any of them to open it up and see how all of
+        the pieces fit together.
+      </GalleryIntro>
 
-      <Row className={s['content-frame-container']}>
-        {albums.map(({ name, year, format, pieces }, index) => (
-          <div
-            key={name}
-            className={cn(s['album-group'], index === openIndex && s.active, format && s[format])}
-            data-motion={'album'}
-            role={'button'}
-            tabIndex={0}
-            aria-label={name}
-            aria-expanded={index === openIndex}
-            onClick={event => toggleAlbum(index, event.currentTarget)}
-            onKeyDown={event => {
-              const album = event.currentTarget;
-              onEnterOrSpace(() => toggleAlbum(index, album))(event);
-            }}
-          >
-            <span className={s.year}>{year}</span>
-            <div className={s['active-reset']}>
-              <AlbumPieces pieces={pieces} isOpen={index === openIndex} />
-              <span className={s['expand-close']} aria-hidden>
-                +
-              </span>
+      <div className={s['albums-content']}>
+        <Row className={s['content-frame-container']}>
+          {albums.map(({ name, year, format, pieces }, index) => (
+            <div
+              key={name}
+              className={cn(s['album-group'], index === openIndex && s.active, format && s[format])}
+              data-motion={'album'}
+              role={'button'}
+              tabIndex={0}
+              aria-label={name}
+              aria-expanded={index === openIndex}
+              onClick={event => toggleAlbum(index, event.currentTarget)}
+              onKeyDown={event => {
+                const album = event.currentTarget;
+                onEnterOrSpace(() => toggleAlbum(index, album))(event);
+              }}
+            >
+              <span className={s.year}>{year}</span>
+              <div className={s['active-reset']}>
+                <AlbumPieces pieces={pieces} isOpen={index === openIndex} />
+                <span className={s['expand-close']} aria-hidden>
+                  +
+                </span>
+              </div>
             </div>
-          </div>
-        ))}
-      </Row>
+          ))}
+        </Row>
 
-      <div
-        className={cn(
-          s['album-frame'],
-          s.backdrop,
-          isOpen && [s.active, s[`modal-wrap-${openIndex}`]],
-        )}
-        role={'presentation'}
-        onClick={closeAlbum}
-      />
-      <div
-        className={cn(
-          s['album-frame'],
-          s['close-frame'],
-          s.active,
-          s[`modal-wrap-${shownIndex}`],
-          isOpen && s.open,
-        )}
-      >
-        {isOpen && <span className={cn(s.year, s['open-year'])}>{albums[shownIndex]?.year}</span>}
-        <button
-          ref={closeRef}
-          type={'button'}
-          className={s.close}
-          aria-label={'Close album'}
+        <div
+          className={cn(
+            s['album-frame'],
+            s.backdrop,
+            isOpen && [s.active, s[`modal-wrap-${openIndex}`]],
+          )}
+          role={'presentation'}
           onClick={closeAlbum}
+        />
+        <div
+          className={cn(
+            s['album-frame'],
+            s['close-frame'],
+            s.active,
+            s[`modal-wrap-${shownIndex}`],
+            isOpen && s.open,
+          )}
         >
-          +
-        </button>
+          {isOpen && <span className={cn(s.year, s['open-year'])}>{albums[shownIndex]?.year}</span>}
+          <button
+            ref={closeRef}
+            type={'button'}
+            className={s.close}
+            aria-label={'Close album'}
+            onClick={closeAlbum}
+          >
+            +
+          </button>
+        </div>
       </div>
     </section>
   );

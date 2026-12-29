@@ -52,6 +52,13 @@
   }
 }
 
+.work,
+.paths {
+  p {
+    text-wrap: balance;
+  }
+}
+
 .work {
   display: grid;
   gap: var(--size-3);

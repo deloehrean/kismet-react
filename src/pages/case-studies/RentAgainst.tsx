@@ -100,7 +100,7 @@ const RentAgainstBody = () => (
       eyebrow={'02 — The brand'}
       title={'Part picket sign, part receipt'}
       lead={
-        'This is the design that sold me on the brand: a headline as loud as a picket sign, with a receipt beside it showing exactly what a tenant was charged.'
+        'This is the design that sold me on the brand: a headline as loud as a picket sign, with a receipt beside it showing exactly what a tenant was charged, line by line.'
       }
     >
       <Tile img={BrandHero} label={'The sign and the receipt, together'} ratio={1.61} />
@@ -130,7 +130,7 @@ const RentAgainstBody = () => (
       eyebrow={'03 — The review'}
       title={'A rent history should read like a bill'}
       lead={
-        'The old results showed a row of stars and an address, with the review and the rents tucked away in two drawers. Now every review is a receipt. What the rent was, what it became, and how big the raise was sit right on the front as line items, the score is stamped in the corner, and the whole story and its comments unroll underneath. Anyone who wants to compare quickly can switch the same results to a ledger.'
+        'The old results showed a row of stars and an address, with the review and the rents tucked away in two drawers. Now every review is a receipt. What the rent was, what it became, and how big the raise was sit right on the front as line items, the score is stamped in the corner, and the whole story and its comments unroll underneath. Anyone who wants to compare quickly can switch the same results to a ledger and run straight down the numbers.'
       }
     >
       <div className={s.pair}>
@@ -194,7 +194,7 @@ const RentAgainstBody = () => (
       eyebrow={'07 — Everywhere else'}
       title={'The same voice on every page'}
       lead={
-        'Writing a review became a few short sections, with rent as a list of dated rows. The community got a topic list of its own and a proper way to start a conversation. All of it works on a phone, because that is what’s in your hand when you’re standing in a kitchen deciding whether to sign.'
+        'Writing a review became a few short sections, with rent as a list of dated rows. The community got a topic list of its own and a proper way to start a conversation. All of it works on a phone, because that is what’s in your hand when you’re standing in a kitchen deciding whether or not to sign the lease.'
       }
     >
       <div className={s.pair}>

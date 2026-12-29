@@ -79,12 +79,12 @@ const ITEMS: GalleryItem[] = [
   },
   {
     img: SkinThreadStarryNights,
-    title: 'Starry Nights show flyer',
+    title: 'Starry Nights show flier',
     meta: 'Skin Thread · 2005',
   },
   {
     img: GilbertExhibitFlyer,
-    title: 'Turn the volume up flyer',
+    title: 'Turn the volume up flier',
     meta: 'Gilbert Exhibition · fishbat, 2016',
   },
   { img: MenuBeer, title: 'Beer menu', meta: 'The Poppy & Parliament · 2019' },
@@ -110,10 +110,10 @@ const ITEMS: GalleryItem[] = [
   { img: VoodooCocktailList, title: 'Cocktail list', meta: 'Voodoo Lounge · 2020' },
   { img: WeakendDollarMenuTour, title: 'Dollar Menu Tour poster', meta: 'The Weakend · 2005' },
   { img: RosesdeadButtonBlack, title: 'Button', meta: 'Rosesdead · 2005' },
-  { img: ZornsFamilyFlyer, title: 'Feed a family of four flyer', meta: 'Zorn’s · fishbat, 2014' },
+  { img: ZornsFamilyFlyer, title: 'Feed a family of four flier', meta: 'Zorn’s · fishbat, 2014' },
   {
     img: VillageIdiotHalloween,
-    title: 'Halloween flyer',
+    title: 'Halloween flier',
     meta: 'The Village Idiot · 2005',
   },
   { img: AxleSlickBack, title: 'Gym slick, back', meta: 'Axle Workout · fishbat, 2018' },
@@ -128,7 +128,7 @@ const ITEMS: GalleryItem[] = [
   },
   {
     img: AssisiLoopAidFlyer,
-    title: 'Loop-Aid flyer',
+    title: 'Loop-Aid flier',
     meta: 'Assisi Animal Health · fishbat, 2017',
   },
   { img: AssisiBackwall, title: 'Backwall banners', meta: 'Assisi Animal Health · fishbat, 2017' },
@@ -144,7 +144,7 @@ const ITEMS: GalleryItem[] = [
     meta: 'The Poppy & Parliament · 2020',
   },
   { img: AxleGxVsGt, title: 'GX vs. GT comparison', meta: 'Axle Workout · fishbat, 2018' },
-  { img: AxleRaiseTheBar, title: 'Raise the Bar flyer', meta: 'Axle Workout · fishbat, 2018' },
+  { img: AxleRaiseTheBar, title: 'Raise the Bar flier', meta: 'Axle Workout · fishbat, 2018' },
 ];
 
 function PrintPage() {
@@ -152,7 +152,7 @@ function PrintPage() {
     <GalleryPage
       title={'Print'}
       intro={
-        'Business cards, menus, signs, banners, flyers, and trade-show booths I designed, from show flyers in 2005 to the HRlogics trade-show booth in 2025.'
+        'Menus, posters, fliers, gift cards, buttons, banners, and trade-show booths I designed, from a poster for my own band in 2003 to the HRlogics booth in 2025. Some fit in your pocket and some take two people to carry, but none of them get a second release.'
       }
       items={ITEMS}
     />

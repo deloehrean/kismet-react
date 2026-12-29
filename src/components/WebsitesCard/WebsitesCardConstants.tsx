@@ -376,7 +376,7 @@ export const villagedContent = {
   subtitle: 'Mutual-Aid Network for Single Moms',
   year: '2026',
   description:
-    'Villaged matches single moms who can help each other out, whether that means covering a school pickup, trading off every week, or sharing a home. Matches are based on the help they need, how close they live, and how close in age their kids are, and nobody can send a message until both moms say yes. I designed the new brand and am rebuilding the app from its first screen to its last, with a new React front end on Constellation, my own component library, and a new API behind it. It is still in development, so the moms in these screens are made up.',
+    'Villaged matches single moms who can help each other out, whether that means covering a school pickup, trading off every week, or sharing a home. Matches are based on the help they need, how close they live, and how close in age their kids are, and nobody can send a message until both moms say yes. I designed the new brand and am rebuilding the app from its first screen to its last, with a new React front end on Constellation, my own component library, and a new API behind it. It’s still in development, so the moms in these screens are made up.',
   poweredBy: 'React + Laravel / Constellation Component Library',
   toolsUsed: 'React, TypeScript, SCSS, PHP, MariaDB, Redis, Docker',
   logo: VillagedLogoDark,
@@ -415,7 +415,7 @@ export const pantryLedgerContent = {
   subtitle: 'Kitchen & Bar App',
   year: '2026',
   description:
-    'Pantry Ledger started because my own notes about what was in the kitchen could not keep up with the kitchen. It knows what is on every shelf, what needs to be used soon, and which recipes and cocktails can be made right now, then puts whatever is missing on the grocery list. Every room has its own color, and every food does too, so a recipe shows what it is missing at a glance. I designed it, built it, and use it every day, and I am now working toward releasing it for everyone else. The kitchen in these screens is a demo.',
+    'Pantry Ledger started because my own notes about what was in the kitchen couldn’t keep up with the kitchen. It knows what’s on every shelf, what needs to be used soon, and which recipes and cocktails can be made right now, then puts whatever’s missing on the grocery list. Every room has its own color, and every food does too, so a recipe shows what it’s missing at a glance. I designed it, built it, and use it every day, and I’m now working toward releasing it for everyone else. The kitchen in these screens is a demo.',
   poweredBy: 'React + PostgreSQL / Constellation Component Library',
   toolsUsed: 'React, JavaScript, SCSS, Node.js, Supabase, Netlify',
   logo: PantryLedgerLogoDark,
@@ -571,7 +571,7 @@ export const intelContent = {
   year: '2021',
 
   description:
-    'For Intel’s Enterprise Magento B2B store, I led development and customization of a headless React theme built on ScandiPWA. The custom work covered product views, payment methods, B2B invoicing, bulk international shipping, cart discounts and coupons, and a customer-facing quoting tool. I also managed versioned releases through GitLab and Azure, so every change could be traced back to the release it shipped in.',
+    'For Intel’s Enterprise Magento B2B store, I led development and customization of a headless React theme built on ScandiPWA. Businesses don’t buy the way the rest of us do, so the store had to work the way they work: custom product views, payment methods, B2B invoicing, bulk international shipping, cart discounts and coupons, and a quoting tool customers could use themselves. I also managed versioned releases through GitLab and Azure, so every change could be traced back to the release it shipped in.',
   poweredBy: 'Magento Enterprise Cloud / ScandiPWA',
   toolsUsed: 'React, PHP, SCSS, Composer, Node.js, Yarn, GraphQL, Docker',
   logo: IntelLogo,
@@ -611,7 +611,7 @@ export const lakeAtitlanContent = {
   subtitle: 'Algal Satellite & Data Solution',
   year: '2020',
   description:
-    'I designed and built a platform with NASA, Microsoft, and National Geographic that brought NASA satellite data into a University of Alabama in Huntsville nonprofit initiative tracking algal growth in Lake Atitlán. Using AI and satellite remote sensing, it told local authorities when blooms were coming, so they could act before the economic and environmental damage set in.',
+    'I designed and built a platform with NASA, Microsoft, and National Geographic that brought NASA satellite data into a University of Alabama in Huntsville nonprofit initiative tracking algal growth in Lake Atitlán. Using AI and satellite remote sensing, it told local authorities when blooms were coming, so they could act before the economic and environmental damage set in. A forecast only helps if the people who need it can read it, so I worked the screens out with the scientists before I built them for everybody else.',
   poweredBy: 'Concrete CMS / Sentinel-2 Explorer / GEE Planet Labs',
   toolsUsed: 'PHP, LESS, Composer, Node.js',
   logo: LakeAtitlanLogo,
@@ -675,7 +675,7 @@ export const aeaContent = {
   subtitle: 'Marketing Website',
   year: '2014',
   description:
-    'Advancing Eco Agriculture is a regenerative farming company in Middlefield, Ohio, founded by John Kempf. They make plant nutrition products and work directly with growers on crop health. I designed their logo, setting the mark in a ring of the crops they serve in the brand’s purple and gold, and then built their site around it.',
+    'Advancing Eco Agriculture is a regenerative farming company in Middlefield, Ohio, founded by John Kempf. They make plant nutrition products and work directly with growers on crop health. I designed their logo, setting the mark in a ring of the crops they serve in the brand’s purple and gold, and then built their site around it. It covers the science as well as the products, so a grower can go from learning about crop health to finding what helps it.',
   poweredBy: 'Concrete CMS',
   toolsUsed: 'CSS, PHP, jQuery',
   logo: AeaLogo,
@@ -890,7 +890,7 @@ export const solsticeContent = {
   subtitle: 'Marketing Website with Online Booking',
   year: '2026',
   description:
-    'Solstice is a massage studio that has been on Woodward Avenue since 2007. When its original website went down without warning, I gathered the old files and redesigned it as a modern, responsive site, cutting the fat and filling in what the original was missing. It now has the full service menu and pricing, the therapist bio, directions, and online booking through Booksy.',
+    'Solstice is a massage studio that has been on Woodward Avenue since 2007. When its original website went down without warning, I gathered the old files and redesigned it as a modern, responsive site, cutting the fat and filling in what the original was missing. It now has the full service menu and pricing, the therapist bio, directions, and online booking through Booksy. If your shoulders already hurt, the least a website can do is make it easy to book.',
   poweredBy: 'React + Vite / Netlify',
   toolsUsed: 'React, React Router, CSS Modules, Booksy',
   logo: SolsticeLogo,

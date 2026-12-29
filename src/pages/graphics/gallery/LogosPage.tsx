@@ -154,7 +154,7 @@ function LogosPage() {
     <GalleryPage
       title={'Logos'}
       intro={
-        'Marks I designed for my own clients and projects at Kismet, for HRlogics and its products, for agency clients at fishbat, and for the bands and labels I worked with in the 2000s.'
+        'Marks I designed for my own clients and projects at Kismet, for HRlogics and its products, and for agency clients at fishbat, along with a couple that go all the way back to 2005. They cover coffee, pets, and tax credits, and every one of them started with who it was for.'
       }
       items={ITEMS}
       framed

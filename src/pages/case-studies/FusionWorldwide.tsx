@@ -119,7 +119,7 @@ const FusionWorldwideBody = () => (
       eyebrow={'04 — RocketChips'}
       title={'Buying parts without a phone call'}
       lead={
-        'The homepage made buyers four promises: search with real pricing, quotes back within a day, credit approved in a minute, and a checkout with no salesperson in the way. My job was making sure the store actually kept the customer.'
+        'The homepage made buyers four promises: search with real pricing, quotes back within a day, credit approved in a minute, and a checkout with no salesperson in the way. My job was making sure the store actually kept them.'
       }
     >
       <Stats items={ROCKETCHIPS_PROMISES} source={'From the RocketChips homepage, 2023.'} />
@@ -129,7 +129,8 @@ const FusionWorldwideBody = () => (
         <Tile img={RcAccount} label={'Order history'} ratio={1.14} top />
       </div>
       <Typography variant={'body2'} className={s.lead}>
-        RocketChips didn’t stop there. It grew into Fusion Online, which is the next case study.
+        RocketChips didn’t stop there. It moved onto a component library, took on Fusion’s name and
+        colors, and grew into Fusion Online, which is the next case study.
       </Typography>
     </Section>
   </React.Fragment>

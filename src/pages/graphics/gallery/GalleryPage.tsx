@@ -3,8 +3,9 @@ import React, { useCallback, useMemo, useState } from 'react';
 import cn from 'clsx';
 import imageSizes from 'virtual:image-sizes';
 
-import { Container, ImageViewer, Typography } from 'src/components';
+import { ImageViewer } from 'src/components';
 import { useMediaQuery } from 'src/lib/useMediaQuery';
+import GalleryIntro from 'src/pages/graphics/gallery/GalleryIntro';
 import s from 'src/pages/graphics/gallery/GalleryPage.module.scss';
 
 export interface GalleryItem {
@@ -62,12 +63,7 @@ function GalleryPage({ title, intro, items, framed }: GalleryPageProps) {
 
   return (
     <section className={s.root}>
-      <Container gap={1}>
-        <Typography variant={'h4'}>{title}</Typography>
-        <Typography variant={'body2'} className={s.intro}>
-          {intro}
-        </Typography>
-      </Container>
+      <GalleryIntro title={title}>{intro}</GalleryIntro>
 
       <div className={cn(s.grid, framed && s.framed)}>
         {columns.map((column, index) => (

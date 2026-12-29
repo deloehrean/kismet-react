@@ -109,7 +109,7 @@ const HRlogicsBody = () => (
       eyebrow={'05 — Ryze'}
       title={'A name of its own for tax credits'}
       lead={
-        'Tax credits deserved a brand of their own. Ryze rises on a single phoenix stroke, and WOTC became ryze WOTC by HRlogics.'
+        'Tax credits deserved a brand of their own, and “WOTC” isn’t exactly a name that rolls off the tongue. Ryze rises on a single phoenix stroke, and WOTC became ryze WOTC by HRlogics, so the product could stand on its own two feet and still tell you exactly which family it came from.'
       }
     >
       <Tile img={RyzeLogos} label={'Ryze, Ryze by HRlogics, and ryze WOTC'} ratio={5.22} />
@@ -164,7 +164,7 @@ const HRlogicsBody = () => (
       eyebrow={'08 — Out in the world'}
       title={'Booths, backgrounds, and print'}
       lead={
-        'If the brand showed up somewhere, the system came with it: the trade-show booth, the team’s video-call backgrounds, and the company’s LinkedIn page.'
+        'If the brand showed up somewhere, the system came with it: the trade-show booth, the team’s video-call backgrounds, and the company’s LinkedIn page. Nobody at a trade show stops to read a brand guide, so the hive had to be recognizable from across the aisle.'
       }
     >
       <div className={s.row4}>

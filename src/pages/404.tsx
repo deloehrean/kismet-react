@@ -6,7 +6,9 @@ function FourOhFourPage() {
       <PageHeading title={'404'} subtitle={'Page not found'} divider />
       <Container gap={2}>
         <Typography variant={'body1'}>
-          That page doesn&apos;t exist. Head back home and try again.
+          Well... that page doesn&apos;t exist. It may have moved, or the link may have a typo in it
+          (it happens to the best of us). Everything else is right where it should be, so head back
+          home and try again.
         </Typography>
         <LinkStyled to={'/'}>Back to home &rarr;</LinkStyled>
       </Container>
