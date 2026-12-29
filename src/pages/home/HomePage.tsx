@@ -112,7 +112,7 @@ function HomePage() {
         </section>
       </div>
 
-      <Container gap={2}>
+      <Container gap={2} className={s.resume}>
         <Typography variant="h4">Resume</Typography>
         <Resume />
       </Container>
