@@ -78,7 +78,7 @@ function AlbumsPage() {
           >
             <span className={s.year}>{year}</span>
             <div className={s['active-reset']}>
-              <AlbumPieces pieces={pieces} />
+              <AlbumPieces pieces={pieces} isOpen={index === openIndex} />
               <span className={s['expand-close']} aria-hidden>
                 +
               </span>
