@@ -21,8 +21,8 @@ import CovidPostponed from 'src/assets/images/case-studies/poppy/covid-events-po
 import CovidFoundersAfter from 'src/assets/images/case-studies/poppy/covid-founders-after.jpg';
 import CovidFoundersBefore from 'src/assets/images/case-studies/poppy/covid-founders-before.jpg';
 import KitBloody from 'src/assets/images/case-studies/poppy/covid-kit-bloody-mary.jpg';
-import KitMoscow from 'src/assets/images/case-studies/poppy/covid-kit-moscow-mule.jpg';
-import KitVodka from 'src/assets/images/case-studies/poppy/covid-kit-vodka-tonic.jpg';
+import KitKentucky from 'src/assets/images/case-studies/poppy/covid-kit-kentucky-mule.jpg';
+import KitTennessee from 'src/assets/images/case-studies/poppy/covid-kit-tennessee-mule.jpg';
 import CovidPythonAfter from 'src/assets/images/case-studies/poppy/covid-python-after.jpg';
 import CovidPythonBefore from 'src/assets/images/case-studies/poppy/covid-python-before.jpg';
 import CovidSickDeals from 'src/assets/images/case-studies/poppy/covid-sick-deals.jpg';
@@ -190,9 +190,9 @@ const PoppyParliamentBody = () => (
         everything before them.
       </Typography>
       <div className={s.row3}>
-        <Tile img={KitMoscow} label={'Moscow Mule kit'} ratio={0.75} />
+        <Tile img={KitKentucky} label={'Kentucky Mule kit'} ratio={0.75} />
         <Tile img={KitBloody} label={'Bloody Mary kit'} ratio={0.75} />
-        <Tile img={KitVodka} label={'Vodka Tonic kit'} ratio={1.33} />
+        <Tile img={KitTennessee} label={'Tennessee Mule kit'} ratio={0.75} />
       </div>
     </Section>
   </React.Fragment>
